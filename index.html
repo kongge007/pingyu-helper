@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>期末评语生成助手 · 轻享开源版</title>
+<style>
+:root {
+  --bg: #F5F2EC;
+  --surface: #FFFFFF;
+  --surface-soft: #EFECE5;
+  --text: #1F1D1B;
+  --text-sub: #5E5952;
+  --text-muted: #8A847B;
+  --brand: #C24D3A;
+  --brand-hover: #A83E2D;
+  --brand-soft: #FBECE8;
+  --amber: #A8550A;
+  --amber-soft: #FDF3DC;
+  --elev: 0 0 0 1px rgba(31,29,27,0.04), 0 2px 6px rgba(31,29,27,0.04), 0 10px 24px -6px rgba(31,29,27,0.06);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; }
+.ico {
+  width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: -2px;
+  stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round;
+}
+.topbar {
+  height: 56px; padding: 0 22px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(31,29,27,0.06); position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: linear-gradient(145deg, #CF5844, #B03F2E);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(194,77,58,0.28);
+}
+.brand-title { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+.brand-tag {
+  font-size: 11px; font-weight: 800; color: var(--brand); background: var(--brand-soft);
+  padding: 2px 8px; border-radius: 5px;
+}
+.tb-note { font-size: 12px; color: var(--text-muted); }
+
+.wrap {
+  max-width: 1140px; margin: 20px auto 36px; padding: 0 18px;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr); gap: 18px; align-items: start;
+}
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--surface); border-radius: 12px; padding: 18px 20px; box-shadow: var(--elev);
+  display: flex; flex-direction: column; gap: 15px;
+}
+.sec-title {
+  font-size: 13.5px; font-weight: 900; color: var(--text);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.sec-sub { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+
+.row-3 { display: grid; grid-template-columns: 1.2fr 0.9fr 1fr; gap: 10px; }
+@media (max-width: 600px) { .row-3 { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 12px; font-weight: 800; color: var(--text-sub); }
+.field input, .field select {
+  width: 100%; border: 1px solid transparent; background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(31,29,27,0.1); border-radius: 7px; padding: 8px 11px;
+  font-size: 13.5px; color: var(--text); outline: none; transition: background-color 140ms, box-shadow 140ms;
+}
+.field input:focus, .field select:focus {
+  background: #FFF; box-shadow: 0 0 0 2px rgba(194,77,58,0.28);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid transparent; background: var(--bg); color: var(--text-sub);
+  font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 6px; cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms, transform 120ms;
+}
+.chip:active { transform: scale(0.96); }
+.chip.on { background: var(--brand); color: #FFF; }
+.chip.edge { background: var(--amber-soft); color: var(--amber); }
+.chip.edge.on { background: var(--amber); color: #FFF; }
+
+.tg-group { display: flex; flex-direction: column; gap: 6px; }
+.tg-lbl { font-size: 12px; font-weight: 800; color: var(--text-sub); }
+
+.btn {
+  border: 1px solid transparent; background: var(--surface-soft); color: var(--text);
+  font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background-color 140ms var(--ease), transform 120ms, box-shadow 140ms;
+}
+.btn:active { transform: scale(0.96); }
+.btn-brand {
+  background: var(--brand); color: #FFF;
+  box-shadow: 0 3px 10px -2px rgba(194,77,58,0.34);
+}
+.btn-soft { background: var(--brand-soft); color: var(--brand); }
+.btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 7px; }
+
+.card-stage {
+  background: radial-gradient(#E3DDD2 1.1px, transparent 1.1px) #FAF7F2;
+  background-size: 14px 14px; border-radius: 11px; padding: 18px 16px 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.pcard {
+  width: 100%; max-width: 390px; min-height: 235px; border-radius: 8px;
+  padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 4px 18px rgba(31,29,27,0.09); transition: background-color 180ms;
+}
+.pcard.warm-paper {
+  background: #FFFDF8; border: 1.5px solid #D9B79C;
+}
+.pcard.pure-white {
+  background: #FFFFFF; border: 1px dashed #CBD5E1;
+}
+.pc-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.pc-name { font-size: 16px; font-weight: 900; color: var(--brand); }
+.pcard.pure-white .pc-name { color: var(--text); }
+.pc-badge { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+.pc-body { font-size: 13.5px; line-height: 1.72; color: #2B2825; text-align: justify; flex: 1; }
+.pc-foot { margin-top: 12px; text-align: right; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+
+.result-ta {
+  width: 100%; min-height: 128px; border: 1px solid transparent; background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(31,29,27,0.1); border-radius: 8px; padding: 11px 13px;
+  font-size: 13.5px; line-height: 1.7; color: var(--text); resize: vertical; outline: none;
+}
+.result-ta:focus { background: #FFF; box-shadow: 0 0 0 2px rgba(194,77,58,0.28); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(10px);
+  background: #22201E; color: #FFF; font-size: 13px; font-weight: 700; padding: 9px 18px;
+  border-radius: 8px; opacity: 0; visibility: hidden; transition: opacity 180ms, transform 180ms; z-index: 90;
+}
+.toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover:not(.on) { background: var(--surface-soft); }
+  .btn-brand:hover { background: var(--brand-hover); }
+  .btn:not(.btn-brand):hover { background: #E6E1D7; }
+}
+@media print {
+  .topbar, .panel:first-child, .no-print, .toast { display: none !important; }
+  body { background: #FFF; }
+  .wrap { display: block; margin: 0; padding: 0; }
+  .panel { box-shadow: none; padding: 0; }
+  .card-stage { background: none; padding: 0; }
+  .pcard { box-shadow: none; width: 93mm; min-height: 62mm; margin: 12mm auto; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M5 4.5C5 3.67 5.67 3 6.5 3H14.5L19 7.5V19.5C19 20.33 18.33 21 17.5 21H6.5C5.67 21 5 20.33 5 19.5V4.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M8.5 9.5H13.5M8.5 13H12M8.5 16.5H11" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M13.5 17.5L19.2 11.8C19.6 11.4 20.2 11.4 20.6 11.8C21 12.2 21 12.8 20.6 13.2L14.9 18.9L12.7 19.5L13.5 17.5Z" fill="#FFF4E6" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="brand-title">期末评语生成助手</span>
+    <span class="brand-tag">轻享开源版</span>
+  </div>
+  <span class="tb-note">纯本地浏览器离线运行 · 零依赖 · 保护学生隐私</span>
+</header>
+
+<main class="wrap">
+  <!-- 左侧：单人选项工作区 -->
+  <section class="panel">
+    <div class="sec-title">
+      <span>1. 学生信息与风格设置</span>
+      <span class="sec-sub">小学通用基础词库</span>
+    </div>
+    <div class="row-3">
+      <div class="field"><label for="stuName">学生姓名</label><input id="stuName" value="林知夏" placeholder="输入姓名"></div>
+      <div class="field"><label for="teacherName">老师署名</label><input id="teacherName" value="林老师" placeholder="可留空"></div>
+      <div class="field"><label for="termTxt">学期落款</label><input id="termTxt" value="2026–2027 第一学期"></div>
+    </div>
+
+    <div class="bar">
+      <div class="tg-group">
+        <span class="tg-lbl">评语风格</span>
+        <div class="chips" id="styleRow">
+          <button class="chip on" data-sty="warm">暖心活人感</button>
+          <button class="chip" data-sty="sandwich">先夸后劝(三明治)</button>
+          <button class="chip" data-sty="compact">简洁系统版</button>
+        </div>
+      </div>
+      <div class="tg-group">
+        <span class="tg-lbl">目标字数</span>
+        <div class="chips" id="wcRow">
+          <button class="chip" data-wc="80">80 字</button>
+          <button class="chip on" data-wc="120">120 字</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">
+      <span>2. 勾选学生特点与老师建议</span>
+      <span class="sec-sub">浅琥珀色为待提升项/建议，生成时自动委婉表达</span>
+    </div>
+    <div id="tagBox" style="display:flex;flex-direction:column;gap:11px;"></div>
+
+    <div class="field">
+      <label for="stuDetail">补充一件真实小事（选填，自然融进评语）</label>
+      <input id="stuDetail" placeholder="例如：早读总能提前领着大家把课文读顺">
+    </div>
+
+    <div class="bar">
+      <button class="btn btn-brand" id="genBtn" style="flex:1;padding:10px 16px;">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg>一键生成期末评语
+      </button>
+      <button class="btn btn-soft" id="swapBtn">换一种写法</button>
+    </div>
+  </section>
+
+  <!-- 右侧：实时卡片预览与精修 -->
+  <section class="panel">
+    <div class="sec-title no-print">
+      <span>实时评语卡片预览</span>
+      <div class="chips" id="skinRow">
+        <button class="chip on" data-skin="warm-paper">暖杏书签卡</button>
+        <button class="chip" data-skin="pure-white">纯白贴纸卡</button>
+      </div>
+    </div>
+
+    <div class="card-stage">
+      <div class="pcard warm-paper" id="previewCard">
+        <div class="pc-top">
+          <span class="pc-name" id="pcName">林知夏同学</span>
+          <span class="pc-badge">期末寄语</span>
+        </div>
+        <div class="pc-body" id="pcBody"></div>
+        <div class="pc-foot" id="pcFoot">林老师 · 2026–2027 第一学期</div>
+      </div>
+    </div>
+
+    <div class="bar no-print">
+      <strong style="font-size:13px;">实时微调正文</strong>
+      <span class="sec-sub" id="lenStat">0 字</span>
+    </div>
+    <textarea class="result-ta no-print" id="resText"></textarea>
+
+    <div class="bar no-print">
+      <button class="btn btn-brand" id="copyBtn" style="flex:1;">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>一键复制评语
+      </button>
+      <button class="btn" id="printBtn">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>打印此张
+      </button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const GROUPS = [
+    { name: '学习习惯', tags: ['上课专注','作业认真','字迹工整','主动订正','上课易走神','作业需督促','基础待夯实'] },
+    { name: '思考表达', tags: ['善于思考','积极发言','表达清楚','想象丰富'] },
+    { name: '品德相处', tags: ['活泼热情','诚实守信','乐于助人','关心集体','善于合作'] },
+    { name: '老师建议', isEdge: true, tags: ['需细心防漏题','需专注稳住心','需提速收心','需多举手','需学倾听','需加强锻炼'] },
+  ];
+  const EDGE_SET = new Set(['上课易走神','作业需督促','基础待夯实','需细心防漏题','需专注稳住心','需提速收心','需多举手','需学倾听','需加强锻炼']);
+
+  const OPENINGS = {
+    warm: [
+      '这一学期相处下来，老师心里记下了不少关于你的闪光瞬间。',
+      '翻看这一学期的点点滴滴，你真是个让人越了解越喜欢的孩子。',
+      '时间跑得好快，转眼一学期过去，你交出了一份踏实暖心的成长答卷。',
+      '成长从来不是一夜长高，就像这学期你一点点攒下的小进步。',
+    ],
+    sandwich: [
+      '这学期相处下来，你身上的闪光点真不少，老师得先好好夸一夸你。',
+      '回顾这一学期，好多地方你做得比自己以为的还要棒。',
+      '一学期走下来，大家都能看到你在不少方面付出的真诚和努力。',
+    ],
+    compact: [
+      '本学期你总体表现踏实向上，综合素养稳步提升。',
+      '这一学期，你在学习与集体生活中都展现出了良好的成长状态。',
+      '本学期你的进步清晰可见，值得充分肯定与鼓励。',
+    ],
+  };
+
+  const SENTENCES = {
+    '上课专注': ['坐进教室就能很快定下心，跟着课堂节奏思考的样子特别踏实。','课堂四十分钟里你总能稳稳跟紧思路，听课效率很高。'],
+    '作业认真': ['翻开你的作业本总是干净清楚，看得出落笔前认真思考过。','每一次书面练习都能踏实完成，从不图快敷衍。'],
+    '字迹工整': ['一笔一划落得稳稳当当，整洁的本面让人看了格外舒心。','横平竖直的清爽字迹，藏着你静得下心的好定力。'],
+    '主动订正': ['错题从不过夜，弄通原理才肯翻篇，这个习惯特别值钱。','面对失误不沮丧，认真订正复盘让你越走越稳。'],
+    '善于思考': ['遇事不急着抢答案，喜欢多转两个弯，常能想到巧妙解法。','你总能从题目里挖出别人没留意的线索，脑筋转得又细又活。'],
+    '积极发言': ['课堂上总能看到你高高举起的小手，响亮的回答特别提神。','愿意主动站起来分享思路，这份自信和胆量非常棒。'],
+    '表达清楚': ['说起话来条理分明、声音敞亮，复杂的想法经你一讲立刻听懂。','分享观点时不慌不忙，语言准确自然，大家都很爱听。'],
+    '想象丰富': ['你的脑海里像住着一座小剧场，想法总带着鲜活灵气。','同样的话题到了你这里，总能生出让人眼前一亮的创意。'],
+    '活泼热情': ['性子直爽大方、待人热诚，总能用明朗的情绪感染身边伙伴。','性格像自带暖气的小太阳，有你在班里总是热热闹闹的。'],
+    '诚实守信': ['答应过的事哪怕很小也记在心上，坦荡真诚，特别让人信赖。','做对了不骄傲、有失误敢担当，这份诚实格外可贵。'],
+    '乐于助人': ['同学遇到小困难时，你总是不声不响伸把手，热心肠很暖人。','课间常能看见你耐心帮助小伙伴的身影，人缘特别好。'],
+    '关心集体': ['班里大大小小的事务总少不了你搭把手，集体荣誉感满满。','眼里有活、心里有集体，默默守护着班级的整齐与温暖。'],
+    '善于合作': ['小组分工时配合默契，既能做好本职也愿意倾听同伴想法。','懂得欣赏伙伴长处，和你一起完成任务效率总是很高。'],
+  };
+
+  const ADVICE = {
+    '上课易走神': ['在学习习惯上，希望下学期听讲时少被桌边杂物带跑注意力，紧跟课堂节奏，学习会更轻松。','课堂专注度还有提升空间，建议多拿笔随时勾画重点，把知识尽量在课内消化。'],
+    '作业需督促': ['学习自觉性方面再加把劲，养成回家先按时保质完成作业的习惯，减少大人催促。','建议每天固定写作业时段、按清单逐项勾掉，自律起来进步会非常快。'],
+    '基础待夯实': ['目前学科基础有待进一步打牢，先把课本核心字词与基础例题逐个过关，地基稳了后面才能跑起来。','建议每天抽出固定时间巩固课本基础，不懂及时请教，积少成多就会看到明显起色。'],
+    '需细心防漏题': ['老师建议做题时放慢半拍，拿笔尖圈出关键条件、交卷前留两分钟回头检查，守住细节不丢分。','若能在反应快的基础上多添一份仔细验算，你的表现会更加稳定出色。'],
+    '需专注稳住心': ['课间尽情活动、进了课堂就把心收回来稳住听讲，把充沛的活力分一半给学习，你会带来很大惊喜。','上课时试着给自己定个专注小目标，稳稳听完重点讲解，掌握新知识其实不难。'],
+    '需提速收心': ['写作业前先清理桌面杂物、定时分段完成，改掉拖沓习惯，高效又省心。','下学期试试“坐下先动笔五分钟”，把做事启动速度提起来，整个人会更干练。'],
+    '需多举手': ['你心里其实藏着不少好想法，下学期多给自己一点底气，勇敢举手让大家听见你的声音。','先从小组里大方发言开始，慢慢试着课堂举手，自信表达会让你更闪亮。'],
+    '需学倾听': ['表达欲强是好事，发言前先停两秒完整听完老师和同学的话再补充，你的观点会更有分量。','懂得倾听和尊重发言秩序，会让你在交流合作中收获更多掌声。'],
+    '需加强锻炼': ['认真学习之余别忘了多去操场跑跳晒太阳，把体能练扎实，精气神会更饱满。','假期里每天坚持二十分钟户外运动，好体魄才是成长最稳的底座。'],
+  };
+
+  const CLOSINGS_SHORT = [
+    '祝寒假愉快，新学期继续加油！',
+    '愿你寒假平安顺遂，开学更进一步！',
+    '祝寒假开心充实，期待春天更棒的你！',
+  ];
+  const CLOSINGS_FULL = [
+    '寒假里记得好好休息、多读几本喜欢的书、多去户外晒太阳，春天我们笑着再见！',
+    '新的一年，愿你吃得香、睡得甜、眼里有光，继续按自己的节奏稳步成长！',
+    '祝你寒假平安愉快、活力满满，新学期带着好习惯继续向前奔跑！',
+  ];
+
+  const st = {
+    style: 'warm',
+    wc: 120,
+    skin: 'warm-paper',
+    tags: ['上课专注', '乐于助人', '需细心防漏题'],
+    seed: 0,
+  };
+
+  let toastTimer = 0;
+  const toast = (m) => {
+    const el = document.getElementById('toast');
+    el.textContent = m; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+  };
+
+  function copyOffline(text, msg) {
+    if (!text.trim()) return;
+    let ok = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;opacity:0;';
+      document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch {}
+    if (ok) { toast(msg); return; }
+    navigator.clipboard?.writeText(text).then(() => toast(msg)).catch(() => toast('请手动全选文本框按 Ctrl+C 复制'));
+  }
+
+  function renderTags() {
+    document.getElementById('tagBox').innerHTML = GROUPS.map(g => `
+      <div class="tg-group">
+        <span class="tg-lbl">${g.name}</span>
+        <div class="chips">
+          ${g.tags.map(t => {
+            const on = st.tags.includes(t);
+            const isEdge = g.isEdge || EDGE_SET.has(t);
+            return `<button class="chip ${isEdge ? 'edge' : ''} ${on ? 'on' : ''}" data-tg="${t}">${on ? '✓ ' : ''}${t}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('#tagBox .chip').forEach(b => {
+      b.addEventListener('click', () => {
+        const tg = b.dataset.tg;
+        const ix = st.tags.indexOf(tg);
+        if (ix >= 0) st.tags.splice(ix, 1); else st.tags.push(tg);
+        renderTags();
+      });
+    });
+  }
+
+  function syncCard(text) {
+    const nm = document.getElementById('stuName').value.trim() || '同学';
+    const tn = document.getElementById('teacherName').value.trim();
+    const tm = document.getElementById('termTxt').value.trim();
+    document.getElementById('pcName').textContent = nm.endsWith('同学') ? nm : nm + '同学';
+    document.getElementById('pcBody').textContent = text;
+    document.getElementById('pcFoot').textContent = [tn, tm].filter(Boolean).join(' · ');
+    document.getElementById('lenStat').textContent = `${text.length} 字 · 目标 ${st.wc} 字`;
+  }
+
+  function generate() {
+    st.seed++;
+    const pick = (arr, off) => arr[(st.seed + off) % arr.length];
+    const pos = st.tags.filter(t => !EDGE_SET.has(t) && SENTENCES[t]);
+    const edges = st.tags.filter(t => EDGE_SET.has(t) && ADVICE[t]);
+    const detail = document.getElementById('stuDetail').value.trim().replace(/[。！!]+$/, '');
+
+    const parts = [];
+    if (st.wc >= 110) parts.push(pick(OPENINGS[st.style] || OPENINGS.warm, 0));
+    const maxPos = st.wc <= 85 ? 1 : 2;
+    pos.slice(0, maxPos).forEach((t, i) => parts.push(pick(SENTENCES[t], i * 3 + 1)));
+    if (!pos.length && !detail) parts.push('这学期你在日常里的每次认真投入与点滴进步，老师都看在眼里。');
+    if (detail) parts.push((detail.startsWith('你') ? detail : '你' + detail) + '，让人印象很深。');
+    if (edges.length) parts.push(pick(ADVICE[edges[st.seed % edges.length]], 5));
+    parts.push(pick(st.wc <= 90 ? CLOSINGS_SHORT : CLOSINGS_FULL, 7));
+
+    // Keep fluent complete sentences within target ±10
+    const maxB = st.wc + 12;
+    while (parts.join('').length > maxB && parts.length > 2) {
+      if (st.wc <= 90 && parts.length > 3) parts.splice(1, 1);
+      else parts.shift();
+    }
+    const text = parts.join('');
+    document.getElementById('resText').value = text;
+    syncCard(text);
+  }
+
+  document.querySelectorAll('#styleRow .chip').forEach(b => {
+    b.addEventListener('click', () => {
+      st.style = b.dataset.sty;
+      document.querySelectorAll('#styleRow .chip').forEach(x => x.classList.toggle('on', x === b));
+      generate();
+    });
+  });
+  document.querySelectorAll('#wcRow .chip').forEach(b => {
+    b.addEventListener('click', () => {
+      st.wc = Number(b.dataset.wc);
+      document.querySelectorAll('#wcRow .chip').forEach(x => x.classList.toggle('on', x === b));
+      generate();
+    });
+  });
+  document.querySelectorAll('#skinRow .chip').forEach(b => {
+    b.addEventListener('click', () => {
+      st.skin = b.dataset.skin;
+      document.querySelectorAll('#skinRow .chip').forEach(x => x.classList.toggle('on', x === b));
+      document.getElementById('previewCard').className = 'pcard ' + st.skin;
+    });
+  });
+  ['stuName', 'teacherName', 'termTxt'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => syncCard(document.getElementById('resText').value));
+  });
+  document.getElementById('resText').addEventListener('input', e => syncCard(e.target.value));
+  document.getElementById('genBtn').addEventListener('click', () => { generate(); toast('已生成新评语'); });
+  document.getElementById('swapBtn').addEventListener('click', () => { generate(); toast('已换一种写法'); });
+  document.getElementById('copyBtn').addEventListener('click', () => copyOffline(document.getElementById('resText').value, '已复制评语，可直接 Ctrl+V 粘贴！'));
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  renderTags();
+  generate();
+})();
+</script>
+</body>
+</html>
