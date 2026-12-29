@@ -5063,12 +5063,14 @@ window.PY2_IO = (() => {
     archWrap.querySelectorAll('.arch-btn').forEach(b => {
       b.addEventListener('click', () => {
         const a = C.ARCHETYPES.find(x => x.id === b.dataset.arch);
+        const isEarly = ['nursery', 'kinder', 'kinder_s', 'kinder_m', 'kinder_l'].includes(state.stageId);
         targets.forEach(s => {
-          s.archetype = a.id; s.tags = a.tags.slice(); s.grade = a.grade;
-          if (state.stageId !== 'bilingual') s.style = a.style;
+          s.archetype = a.id;
+          s.tags = a.tags.slice();
+          s.grade = isEarly ? 'none' : a.grade;
           s.oneChar = a.ch;
         });
-        saveState(); renderEditor(); toast(`已为 ${targets.length} 人套用【${a.name}】`);
+        saveState(); renderEditor(); toast(`已为 ${targets.length} 人套用【${a.name}】（保留当前评语风格）`);
       });
     });
 
