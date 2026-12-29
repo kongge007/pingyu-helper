@@ -67,7 +67,7 @@ html {
 }
 body {
   height: 100%;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "HarmonyOS Sans SC", "PingFang SC", system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   font-size: 0.84375rem; /* 13.5px via rem */
@@ -684,7 +684,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
 .pc-seal {
   width: 6.4mm; height: 6.4mm; border: 1.3px solid #B8503A; color: #B8503A; border-radius: 2px;
   display: inline-flex; align-items: center; justify-content: center;
-  font-family: "KaiTi","SimSun",serif; font-weight: 900; font-size: 9.5pt;
+  font-family: "LXGW WenKai", "Noto Serif SC", "KaiTi", serif; font-weight: 900; font-size: 9.5pt;
   background: rgba(255,255,255,0.82); flex-shrink: 0;
 }
 .pc-body {
@@ -834,7 +834,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
 .hp-cell {
   width: 6.2mm; height: 6.2mm; border: 0.9px solid #B83B2A;
   display: inline-flex; align-items: center; justify-content: center;
-  font-family: "KaiTi","STKaiti","SimSun",serif; font-size: 9.2pt; font-weight: 900; color: #A62619;
+  font-family: "LXGW WenKai", "Noto Serif SC", "KaiTi", serif; font-size: 9.2pt; font-weight: 900; color: #A62619;
   background-image: linear-gradient(to right, transparent 48%, rgba(184,59,42,0.18) 49% 51%, transparent 52%),
                     linear-gradient(to bottom, transparent 48%, rgba(184,59,42,0.18) 49% 51%, transparent 52%);
 }
@@ -964,7 +964,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
 
 /* ==================== PRINT & REDUCED MOTION ==================== */
 #printHost { display: none; }
-.handcopy-sheet { width: 190mm; margin: 0 auto; font-family: "Microsoft YaHei", sans-serif; color: #111; }
+.handcopy-sheet { width: 190mm; margin: 0 auto; font-family: "Noto Sans SC", "PingFang SC", sans-serif; color: #111; }
 .hc-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #222; padding-bottom: 4mm; margin-bottom: 4mm; }
 .hc-head h2 { font-size: 14pt; }
 .hc-head span { font-size: 9pt; color: #555; }
@@ -3690,11 +3690,11 @@ window.PY2_IO = (() => {
   }
 
   const FONT_MAP = {
-    sans:  '"Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif',
-    kai:   '"KaiTi", "STKaiti", "Kaiti SC", serif',
-    serif: '"SimSun", "Songti SC", "Noto Serif SC", serif',
-    round: '"YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif',
-    hand:  '"STLiti", "FangSong", "KaiTi", serif',
+    sans:  '"Noto Sans SC", "Source Han Sans SC", "HarmonyOS Sans SC", "PingFang SC", sans-serif',
+    kai:   '"LXGW WenKai", "Noto Serif SC", "KaiTi", "STKaiti", "Kaiti SC", serif',
+    serif: '"Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif',
+    round: '"Xiaolai", "LXGW WenKai", "Noto Sans SC", "PingFang SC", sans-serif',
+    hand:  '"Xiaolai", "LXGW WenKai", "Noto Serif SC", "FangSong", serif',
   };
 
   // ---- 1. Export Real .xlsx ----
@@ -4151,7 +4151,7 @@ window.PY2_IO = (() => {
         chars.forEach((ch, idx) => {
           const cx = gx0 + idx * (cellSz + 3), cy = 18;
           ctx.strokeStyle = '#B83B2A'; ctx.lineWidth = 1.2; ctx.strokeRect(cx, cy, cellSz, cellSz);
-          ctx.fillStyle = '#A62619'; ctx.font = `900 18px "KaiTi","SimSun",serif`; ctx.textAlign = 'center';
+          ctx.fillStyle = '#A62619'; ctx.font = `900 18px "LXGW WenKai","Noto Serif SC","KaiTi",serif`; ctx.textAlign = 'center';
           ctx.fillText(ch, cx + cellSz / 2, cy + 20);
         });
         const artW = Math.round(W * 0.24), bodyW = W - artW - 46;
@@ -4211,7 +4211,7 @@ window.PY2_IO = (() => {
       if (opts.showSeal && student.oneChar && !isEn && !isBlank) {
         const sx = W - padX - 30, sy = y - 12;
         ctx.strokeStyle = '#B8503A'; ctx.lineWidth = 1.6; ctx.strokeRect(sx, sy, 28, 28);
-        ctx.fillStyle = '#B8503A'; ctx.font = `700 17px "KaiTi","SimSun",serif`;
+        ctx.fillStyle = '#B8503A'; ctx.font = `700 17px "LXGW WenKai","Noto Serif SC","KaiTi",serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(student.oneChar, sx + 14, sy + 15); ctx.textBaseline = 'alphabetic';
       }
@@ -4960,7 +4960,7 @@ window.PY2_IO = (() => {
           </div>
           <div class="quick-skin-row">
             ${quickSkins.map(k => `<button class="qskin ${state.tplId === k.id ? 'active' : ''}" data-qskin="${k.id}">${k.lbl}</button>`).join('')}
-            <button class="qskin" id="dockFontToggle" title="一键切换温润楷体/清爽黑体">${state.font === 'kai' ? '楷体' : '黑体'}</button>
+            <button class="qskin" id="dockFontToggle" title="一键切换书卷楷韵 / 清爽黑体 / 小赖手写体">${state.font === 'kai' ? '书卷体' : state.font === 'round' ? '手写体' : '黑体'}</button>
             <button class="qskin" id="dockDlPng" style="border-color:var(--indigo);color:var(--indigo);">下载PNG ↓</button>
           </div>
           <div class="dock-size-bar">
@@ -4998,8 +4998,10 @@ window.PY2_IO = (() => {
         b.addEventListener('click', () => { state.tplId = b.dataset.qskin; saveState(); renderDock(); });
       });
       document.getElementById('dockFontToggle')?.addEventListener('click', () => {
-        state.font = state.font === 'kai' ? 'sans' : 'kai';
-        saveState(); renderDock(); toast(`卡片字体已切换为${state.font === 'kai' ? '温润楷体' : '清爽黑体'}`);
+        const order = ['kai', 'sans', 'round'];
+        state.font = order[(order.indexOf(state.font) + 1) % order.length];
+        const lbl = state.font === 'kai' ? '书卷楷韵' : state.font === 'round' ? '温润手写体' : '清爽黑体';
+        saveState(); renderDock(); toast(`卡片字体已切换为${lbl}`);
       });
       body.querySelectorAll('button[data-qsize]').forEach(b => {
         b.addEventListener('click', () => {
