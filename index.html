@@ -664,7 +664,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
 
 .pcard {
   position: relative; overflow: hidden; border-radius: 4px;
-  padding: 4.5mm 5mm; display: flex; flex-direction: column;
+  padding: 2.2mm 2.6mm; display: flex; flex-direction: column;
   cursor: pointer; background-size: cover; background-position: center bottom;
   transition: transform 160ms var(--ease-out), box-shadow 180ms var(--ease-out);
   -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
@@ -673,40 +673,180 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
 .pcard-veil { position: absolute; inset: 0; background: rgba(255,255,255,var(--veil, 0.22)); pointer-events: none; }
 .pcard-inner {
   position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column;
-  border: 1.5px solid var(--c-accent, #B8503A); border-radius: 3px; padding: 3.2mm 3.8mm;
+  border: 1.4px solid var(--c-accent, #B8503A); border-radius: 3px; padding: 2.2mm 2.8mm;
 }
-.pcard-inner.dbl { box-shadow: inset 0 0 0 2px #FFF, inset 0 0 0 3px var(--c-accent, #B8503A); }
-.pcard.tpl-blank { padding: 2mm; }
-.pcard.tpl-blank .pcard-inner { border: none; padding: 2.5mm 3mm; }
-.pc-badge { text-align: center; font-size: 7.4pt; font-weight: 800; color: var(--c-accent); letter-spacing: 0.06em; margin-bottom: 2mm; }
-.pc-hd { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 1.8mm; }
-.pc-name { font-weight: 900; color: var(--c-accent); }
+.pcard-inner.dbl { box-shadow: inset 0 0 0 1.6px #FFF, inset 0 0 0 2.5px var(--c-accent, #B8503A); }
+.pcard.tpl-blank { padding: 1.5mm; }
+.pcard.tpl-blank .pcard-inner { border: none; padding: 2mm 2.5mm; }
+.pc-badge { text-align: center; font-size: 7pt; font-weight: 800; color: var(--c-accent); letter-spacing: 0.05em; margin-bottom: 1.2mm; line-height: 1.2; }
+.pc-hd { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 1.2mm; }
+.pc-name { font-weight: 900; color: var(--c-accent); line-height: 1.2; }
 .pc-seal {
-  width: 7.2mm; height: 7.2mm; border: 1.3px solid #B8503A; color: #B8503A; border-radius: 2px;
+  width: 6.4mm; height: 6.4mm; border: 1.3px solid #B8503A; color: #B8503A; border-radius: 2px;
   display: inline-flex; align-items: center; justify-content: center;
-  font-family: "KaiTi","SimSun",serif; font-weight: 900; font-size: 10.5pt;
-  background: rgba(255,255,255,0.75); flex-shrink: 0;
+  font-family: "KaiTi","SimSun",serif; font-weight: 900; font-size: 9.5pt;
+  background: rgba(255,255,255,0.82); flex-shrink: 0;
 }
 .pc-body {
-  flex: 1; color: var(--c-text, #1E293B); line-height: 1.6; text-align: justify;
-  overflow: hidden; overflow-wrap: break-word; white-space: pre-line;
+  flex: 1; color: var(--c-text, #1E293B); line-height: 1.48; text-align: justify;
+  text-indent: 2em; overflow: hidden; overflow-wrap: break-word; white-space: pre-line;
 }
-.pc-body.en { text-align: left; }
+.pc-body.en { text-align: left; text-indent: 0; }
 .pc-pnote {
-  margin-top: 1.6mm; padding-top: 1.4mm; border-top: 0.7px dotted rgba(100,116,139,0.45);
-  font-size: 6.5pt; line-height: 1.4; color: var(--c-accent);
+  margin-top: 1.2mm; padding-top: 1mm; border-top: 0.7px dotted rgba(100,116,139,0.45);
+  font-size: 6.2pt; line-height: 1.35; color: var(--c-accent);
 }
-.pc-sig-wrap { display: flex; justify-content: flex-end; margin-top: 1.2mm; }
+.pc-sig-wrap { display: flex; justify-content: flex-end; margin-top: 1mm; }
 .pc-sig-wrap.left { justify-content: flex-start; }
-.pc-sig-img { max-height: 8.5mm; max-width: 28mm; object-fit: contain; }
+.pc-sig-img { max-height: 7.5mm; max-width: 24mm; object-fit: contain; }
 .pc-foot {
-  margin-top: 1.4mm; text-align: right; font-size: 6.8pt; font-weight: 700;
-  color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-top: 1mm; text-align: right; font-size: 6.4pt; font-weight: 700;
+  color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
 }
 .pc-foot.left { text-align: left; }
 .pc-receipt {
-  margin-top: 2mm; padding-top: 1.5mm; border-top: 1px dashed #94A3B8;
-  font-size: 7pt; color: #64748B; min-height: 6.5mm;
+  margin-top: 1.4mm; padding-top: 1.2mm; border-top: 1px dashed #94A3B8;
+  font-size: 6.6pt; color: #64748B; min-height: 5.5mm;
+}
+
+/* ==================== 3 NEW VIRAL HANDBOOK HORIZONTAL LAYOUTS ==================== */
+/* Layout A: 2027 成长专列车票 (70% 左正文 + 竖虚线撕票线 + 30% 右萌羊副券与四字成语) */
+.pcard.layout-ticket {
+  padding: 1.8mm 2mm;
+  background: linear-gradient(180deg, #E3F1EC 0%, #EFF7F4 68%, #DCECE6 100%) !important;
+}
+.pcard.layout-ticket::before, .pcard.layout-ticket::after {
+  content: ''; position: absolute; top: 50%; width: 4.4mm; height: 4.4mm;
+  background: #FFF; border: 1.2px solid #2A6F68; border-radius: 50%;
+  transform: translateY(-50%); z-index: 4;
+}
+.pcard.layout-ticket::before { left: -2.4mm; }
+.pcard.layout-ticket::after { right: -2.4mm; }
+.tk-frame {
+  position: relative; z-index: 2; height: 100%; display: flex; flex-direction: row;
+  border: 1.3px solid #2A6F68; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(42,111,104,0.22);
+  background: rgba(255,255,255,0.42);
+}
+.tk-main {
+  flex: 1; min-width: 0; padding: 2mm 2.8mm 1.8mm 3mm;
+  display: flex; flex-direction: column;
+}
+.tk-top {
+  display: flex; align-items: center; gap: 2mm; padding-bottom: 1.2mm;
+  border-bottom: 1px solid rgba(42,111,104,0.35); margin-bottom: 1.3mm;
+}
+.tk-yr { font-size: 9pt; font-weight: 900; color: #1A4D48; letter-spacing: 0.04em; line-height: 1; }
+.tk-yr em { font-style: normal; color: #C24D3A; margin: 0 0.6mm; }
+.tk-pill {
+  font-size: 6.6pt; font-weight: 800; color: #9E3424;
+  background: #FCEAE2; border: 0.8px solid #D98A76; border-radius: 3px;
+  padding: 0.4mm 1.8mm; letter-spacing: 0.08em; line-height: 1.15;
+}
+.tk-sal {
+  font-weight: 900; color: #1A4D48; margin-bottom: 0.9mm; line-height: 1.2;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.tk-foot-line {
+  margin-top: 1mm; padding-top: 0.7mm; border-top: 0.7px solid rgba(42,111,104,0.28);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 6pt; font-weight: 700; color: #476662; line-height: 1.1;
+}
+.tk-stub {
+  width: 28%; flex-shrink: 0; border-left: 1.2px dashed #2A6F68;
+  padding: 1.8mm 2mm 1.6mm; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between; gap: 1mm;
+  background: rgba(255,255,255,0.48);
+}
+.tk-art-box {
+  width: 100%; flex: 1; min-height: 16mm; border-radius: 3px;
+  border: 1.2px solid #C24D3A; background-color: #EEF6F1;
+  background-size: 225%; background-position: 92% 97%; background-repeat: no-repeat;
+  overflow: hidden;
+}
+.tk-wish {
+  font-size: 8.8pt; font-weight: 900; color: #B83B2A; letter-spacing: 0.08em;
+  line-height: 1.15; white-space: nowrap;
+}
+.tk-barcode {
+  width: 86%; height: 3.4mm; opacity: 0.72;
+  background: repeating-linear-gradient(90deg, #1A4D48 0 0.7mm, transparent 0.7mm 1.2mm, #1A4D48 1.2mm 1.5mm, transparent 1.5mm 2.3mm, #1A4D48 2.3mm 3.3mm, transparent 3.3mm 3.9mm);
+}
+
+/* Layout B: 2027 萌羊邮局航空信 (红绿斜纹信封边 + 左正文 + 右锯齿邮票框+2027邮戳+金色四字祝福) */
+.pcard.layout-post {
+  padding: 2mm;
+  background: repeating-linear-gradient(-45deg, #C94A38 0 2.4mm, #FFFDF8 2.4mm 4mm, #246B4D 4mm 6.4mm, #FFFDF8 6.4mm 8mm) !important;
+}
+.ps-inner {
+  position: relative; z-index: 2; height: 100%; background: #FFFDF8;
+  border: 1px solid #246B4D; border-radius: 2px;
+  display: flex; flex-direction: row; padding: 1.8mm 2.2mm;
+}
+.ps-main {
+  flex: 1; min-width: 0; padding-right: 2.5mm; display: flex; flex-direction: column;
+}
+.ps-top {
+  display: flex; align-items: center; gap: 1.5mm; padding-bottom: 1.1mm;
+  border-bottom: 1px solid #246B4D; margin-bottom: 1.4mm;
+}
+.ps-brand { font-size: 8pt; font-weight: 900; color: #1E6346; letter-spacing: 0.04em; }
+.ps-sub { font-size: 6.6pt; font-weight: 800; color: #B83B2A; }
+.ps-stub {
+  width: 30%; flex-shrink: 0; border-left: 1px dashed rgba(36,107,77,0.45);
+  padding-left: 2mm; display: flex; align-items: center; justify-content: center;
+}
+.ps-stamp {
+  position: relative; width: 100%; height: 100%;
+  background: #FAF6EC; border: 1.4px dotted #C6B79B; border-radius: 2px;
+  padding: 1.4mm; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+}
+.ps-stamp-img {
+  width: 100%; flex: 1; min-height: 18mm; border-radius: 2px;
+  background-color: #EFF7F2; background-size: 215%; background-position: 92% 97%; background-repeat: no-repeat;
+}
+.ps-postmark {
+  position: absolute; top: 1.2mm; right: 1.2mm;
+  width: 6.4mm; height: 6.4mm; border: 1px solid #C94A38; border-radius: 50%;
+  color: #C94A38; font-size: 5pt; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,253,248,0.86); transform: rotate(-12deg);
+}
+.ps-wish {
+  font-size: 8.4pt; font-weight: 900; color: #9A4A1C; letter-spacing: 0.06em;
+  margin-top: 1mm; line-height: 1.15; white-space: nowrap;
+}
+
+/* Layout C: 2027 老师希望你 · 田字格四字寄语 (顶部红框田字格 + 左大字正文 + 右下小羊 + 虚线落款) */
+.pcard.layout-hope {
+  padding: 2mm; background: #FFFEFA !important;
+}
+.hp-inner {
+  position: relative; z-index: 2; height: 100%;
+  border: 1.5px solid #B83B2A; border-radius: 2px;
+  padding: 2mm 2.8mm 1.8mm; display: flex; flex-direction: column;
+}
+.hp-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 2mm;
+  margin-bottom: 1.5mm;
+}
+.hp-title { font-size: 8.6pt; font-weight: 900; color: #B83B2A; letter-spacing: 0.04em; white-space: nowrap; }
+.hp-grid4 { display: flex; gap: 0.8mm; }
+.hp-cell {
+  width: 6.2mm; height: 6.2mm; border: 0.9px solid #B83B2A;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: "KaiTi","STKaiti","SimSun",serif; font-size: 9.2pt; font-weight: 900; color: #A62619;
+  background-image: linear-gradient(to right, transparent 48%, rgba(184,59,42,0.18) 49% 51%, transparent 52%),
+                    linear-gradient(to bottom, transparent 48%, rgba(184,59,42,0.18) 49% 51%, transparent 52%);
+}
+.hp-mid { flex: 1; min-height: 0; display: flex; gap: 2mm; align-items: stretch; }
+.hp-art {
+  width: 24%; flex-shrink: 0; border-radius: 3px;
+  background-size: 220%; background-position: 92% 98%; background-repeat: no-repeat;
+}
+.hp-foot {
+  margin-top: 1.2mm; padding-top: 0.9mm; border-top: 1px dashed #D8A46F;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 6.6pt; font-weight: 700; color: #57534E; line-height: 1.15;
 }
 
 /* Vector Skins */
@@ -1136,21 +1276,35 @@ window.PY2_CORPUS = (() => {
     { id: 'compact',     name: '简洁系统版',   desc: '干练得体、精准控字，直贴教务系统' },
   ];
 
-  // 4. 12 类真实学生性格画像
+  // 4. 12 类真实学生性格画像（自带专属单字印章 + 四字成长寄语）
   const ARCHETYPES = [
-    { id: 'leader',     name: '稳重小队长', icon: '★', color: '#B8503A', tags: ['上课专注','认真负责','劳动参与','做事有序'], grade: 'top',       style: 'warm',      ch: '稳' },
-    { id: 'quiet',      name: '慢热安静型', icon: '❀', color: '#6D4C9B', tags: ['字迹工整','尊重他人','作业认真','需多举手'], grade: 'steady',    style: 'warm',      ch: '静' },
-    { id: 'motor',      name: '精力小马达', icon: '⚡', color: '#C26D1F', tags: ['爱提问题','乐于助人','体育锻炼','需专注稳住心'], grade: 'potential', style: 'sandwich',  ch: '跃' },
-    { id: 'careless',   name: '聪明小迷糊', icon: '☁', color: '#2E5077', tags: ['善于思考','反应敏捷','主动订正','需细心防漏题'], grade: 'steady',    style: 'sandwich',  ch: '澈' },
-    { id: 'comeback',   name: '逆袭小黑马', icon: '▲', color: '#B91C1C', tags: ['成绩稳步升','学习更主动','遇难坚持','作业认真'], grade: 'up',        style: 'warm',      ch: '韧' },
-    { id: 'helper',     name: '隐形小助手', icon: '♥', color: '#2F7D57', tags: ['乐于助人','劳动参与','光盘用餐','诚实守信'], grade: 'steady',    style: 'warm',      ch: '暖' },
-    { id: 'curious',    name: '爱问为什么', icon: '?', color: '#1D6FA5', tags: ['爱提问题','想象丰富','科学探索','善于思考'], grade: 'top',       style: 'poetic',    ch: '锐' },
-    { id: 'unbalanced', name: '偏科小能手', icon: '◈', color: '#7E3AF2', tags: ['举一反三','阅读写作','遇难坚持','需补弱项'], grade: 'steady',    style: 'sandwich',  ch: '光' },
-    { id: 'talent',     name: '艺体发光型', icon: '♪', color: '#D95D39', tags: ['体育锻炼','两操规范','绘画艺术','表达更自信'], grade: 'steady',    style: 'sheep2027', ch: '朗' },
-    { id: 'procrast',   name: '作业小拖延', icon: '◷', color: '#A16207', tags: ['接受建议','书写有进步','合作有进步','需提速收心'], grade: 'potential', style: 'sandwich',  ch: '序' },
-    { id: 'temper',     name: '脾气急小将', icon: '☀', color: '#BE123C', tags: ['积极发言','诚实守信','情绪更平和','需学倾听'], grade: 'potential', style: 'sandwich',  ch: '谦' },
-    { id: 'newcomer',   name: '新融入伙伴', icon: '✿', color: '#0F766E', tags: ['适应新集体','尊重他人','愿意分享','表达更自信'], grade: 'up',        style: 'fairytale', ch: '晴' },
+    { id: 'leader',     name: '稳重小队长', icon: '★', color: '#B8503A', tags: ['上课专注','认真负责','劳动参与','做事有序'], grade: 'top',       style: 'warm',      ch: '稳', wish: '稳步前行' },
+    { id: 'quiet',      name: '慢热安静型', icon: '❀', color: '#6D4C9B', tags: ['字迹工整','尊重他人','作业认真','需多举手'], grade: 'steady',    style: 'warm',      ch: '静', wish: '书香满怀' },
+    { id: 'motor',      name: '精力小马达', icon: '⚡', color: '#C26D1F', tags: ['爱提问题','乐于助人','体育锻炼','需专注稳住心'], grade: 'potential', style: 'sandwich',  ch: '跃', wish: '活力四射' },
+    { id: 'careless',   name: '聪明小迷糊', icon: '☁', color: '#2E5077', tags: ['善于思考','反应敏捷','主动订正','需细心防漏题'], grade: 'steady',    style: 'sandwich',  ch: '澈', wish: '勤学善思' },
+    { id: 'comeback',   name: '逆袭小黑马', icon: '▲', color: '#B91C1C', tags: ['成绩稳步升','学习更主动','遇难坚持','作业认真'], grade: 'up',        style: 'warm',      ch: '韧', wish: '再攀高峰' },
+    { id: 'helper',     name: '隐形小助手', icon: '♥', color: '#2F7D57', tags: ['乐于助人','劳动参与','光盘用餐','诚实守信'], grade: 'steady',    style: 'warm',      ch: '暖', wish: '心有暖阳' },
+    { id: 'curious',    name: '爱问为什么', icon: '?', color: '#1D6FA5', tags: ['爱提问题','想象丰富','科学探索','善于思考'], grade: 'top',       style: 'poetic',    ch: '锐', wish: '奇思妙想' },
+    { id: 'unbalanced', name: '偏科小能手', icon: '◈', color: '#7E3AF2', tags: ['举一反三','阅读写作','遇难坚持','需补弱项'], grade: 'steady',    style: 'sandwich',  ch: '光', wish: '闪闪发光' },
+    { id: 'talent',     name: '艺体发光型', icon: '♪', color: '#D95D39', tags: ['体育锻炼','两操规范','绘画艺术','表达更自信'], grade: 'steady',    style: 'sheep2027', ch: '朗', wish: '自信大方' },
+    { id: 'procrast',   name: '作业小拖延', icon: '◷', color: '#A16207', tags: ['接受建议','书写有进步','合作有进步','需提速收心'], grade: 'potential', style: 'sandwich',  ch: '序', wish: '持之以恒' },
+    { id: 'temper',     name: '脾气急小将', icon: '☀', color: '#BE123C', tags: ['积极发言','诚实守信','情绪更平和','需学倾听'], grade: 'potential', style: 'sandwich',  ch: '谦', wish: '友爱同行' },
+    { id: 'newcomer',   name: '新融入伙伴', icon: '✿', color: '#0F766E', tags: ['适应新集体','尊重他人','愿意分享','表达更自信'], grade: 'up',        style: 'fairytale', ch: '晴', wish: '向阳而生' },
   ];
+
+  const FOUR_CHAR_WISHES = [
+    '稳步前行','书香满怀','勤学善思','自信大方','再攀高峰','心有暖阳',
+    '闪闪发光','满载而归','踏实上进','持之以恒','友爱同行','一丝不苟',
+    '妙笔生花','乐于担当','奇思妙想','活力四射','向阳而生','前程似锦',
+    '勇敢表达','温暖善良','从容有序','锐意进取','平安喜乐','未来可期',
+  ];
+
+  function getStudentWish(student) {
+    if (student && student.wish && student.wish.trim()) return student.wish.trim().slice(0, 4);
+    const arch = ARCHETYPES.find(a => a.id === (student && student.archetype));
+    if (arch && arch.wish) return arch.wish;
+    return FOUR_CHAR_WISHES[(student && student.seed ? Math.abs(student.seed) : 0) % FOUR_CHAR_WISHES.length];
+  }
 
   // 5. 成绩表现（可选）
   const GRADES = [
@@ -2721,6 +2875,7 @@ window.PY2_CORPUS = (() => {
     CLOSINGS_KINDER_L_T1, CLOSINGS_KINDER_L_T2,
     EN_CORPUS, DETAIL_WRAPPERS, DETAIL_WRAPPERS_KINDER, FAMOUS_QUOTES,
     SENSITIVE_MAP, WATCH_WORDS, DEFAULT_PARENT_NOTE, DEMO_STUDENTS,
+    FOUR_CHAR_WISHES, getStudentWish,
     stageAdjust, getTagGroups, getQuickDetails
   };
 })();
@@ -3328,13 +3483,13 @@ window.PY2_ENGINE = (() => {
 
 window.PY2_TEMPLATES = (() => {
   const PRESET_SPECS = [
-    { id: 'mini_h',    name: '横版小卡',   sizeLabel: '9.3 × 6.2 cm',  cols: 2, rows: 4, wMm: 93,  hMm: 62,  perPage: 8, orient: 'portrait' },
-    { id: 'small_v',   name: '竖版小卡',   sizeLabel: '6.0 × 10.0 cm', cols: 3, rows: 2, wMm: 60,  hMm: 100, perPage: 6, orient: 'portrait' },
-    { id: 'post_h',    name: '横版明信片', sizeLabel: '13.5 × 9.0 cm', cols: 2, rows: 2, wMm: 135, hMm: 90,  perPage: 4, orient: 'landscape' },
-    { id: 'book_v',    name: '绘本成长卡', sizeLabel: '8.8 × 12.8 cm', cols: 2, rows: 2, wMm: 88,  hMm: 128, perPage: 4, orient: 'portrait' },
-    { id: 'grid9_v',   name: '紧凑书签卡', sizeLabel: '6.0 × 8.8 cm',  cols: 3, rows: 3, wMm: 60,  hMm: 88,  perPage: 9, orient: 'portrait' },
-    { id: 'a5_letter', name: '单页成长信', sizeLabel: '15.8 × 22.2 cm',cols: 1, rows: 1, wMm: 158, hMm: 222, perPage: 1, orient: 'portrait' },
-    { id: 'custom',    name: '自定义尺寸', sizeLabel: '自由适配手册框', cols: 2, rows: 4, wMm: 90,  hMm: 60,  perPage: 8, orient: 'portrait', isCustom: true },
+    { id: 'ticket_9x5', name: '手册小卡',   sizeLabel: '9.0 × 5.0 cm',  cols: 3, rows: 3, wMm: 90,  hMm: 50,  perPage: 9, orient: 'landscape' },
+    { id: 'strip_13x6', name: '手册宽条',   sizeLabel: '13.0 × 6.0 cm', cols: 2, rows: 3, wMm: 130, hMm: 60,  perPage: 6, orient: 'landscape' },
+    { id: 'small_v',    name: '竖版小卡',   sizeLabel: '6.0 × 10.0 cm', cols: 3, rows: 2, wMm: 60,  hMm: 100, perPage: 6, orient: 'portrait' },
+    { id: 'post_h',     name: '横版明信片', sizeLabel: '13.5 × 9.0 cm', cols: 2, rows: 2, wMm: 135, hMm: 90,  perPage: 4, orient: 'landscape' },
+    { id: 'grid9_v',    name: '紧凑书签卡', sizeLabel: '6.0 × 8.8 cm',  cols: 3, rows: 3, wMm: 60,  hMm: 88,  perPage: 9, orient: 'portrait' },
+    { id: 'a5_letter',  name: '单页成长信', sizeLabel: '15.8 × 22.2 cm',cols: 1, rows: 1, wMm: 158, hMm: 222, perPage: 1, orient: 'portrait' },
+    { id: 'custom',     name: '自定义尺寸', sizeLabel: '自由适配手册框', cols: 3, rows: 3, wMm: 90,  hMm: 50,  perPage: 9, orient: 'landscape', isCustom: true },
   ];
 
   // Auto-calculate optimal A4 grid (portrait vs landscape) for custom mm dimensions!
@@ -3407,7 +3562,12 @@ window.PY2_TEMPLATES = (() => {
   function getTemplates(customBgData = '') {
     const art = ART();
     return [
-      // --- 最热门 2027 羊年水彩插画 ---
+      // --- 爆款成长手册专属横卡（左右分栏大字版 · 9×5 / 13×6 绝配） ---
+      { id: 'ticket_2027',  cat: '羊年插画', name: '2027 成长车票', badge: '成长专列',             bg: '#E8F3EE', docBg: '#EDF6F2', accent: '#1E5B53', textColor: '#1E293B', imgData: art.mint_sheep || '', layout: 'ticket' },
+      { id: 'post_2027',    cat: '羊年插画', name: '2027 萌羊邮局', badge: '寄往2027的成长祝福',    bg: '#FFFDF8', docBg: '#FFFDF8', accent: '#1F6B4E', textColor: '#1E293B', imgData: art.mint_sheep || '', layout: 'post' },
+      { id: 'hope_2027',    cat: '羊年插画', name: '田字格四字寄语', badge: '2027，老师希望你',     bg: '#FFFEFA', docBg: '#FFFEFA', accent: '#B83B2A', textColor: '#1F2937', imgData: art.ny_sheep || art.mint_sheep || '', layout: 'hope' },
+
+      // --- 经典 2027 羊年水彩插画 ---
       { id: 'mint_sheep',   cat: '羊年插画', name: '青绿抱花小羊', badge: '2027 羊年 · 温柔期许', bg: '#F2F7F3', docBg: '#F2F7F3', accent: '#2D6A4F', textColor: '#1E293B', imgData: art.mint_sheep || '' },
       { id: 'ny_sheep',     cat: '羊年插画', name: '红金新春小羊', badge: '岁末寄语 · 喜气洋洋', bg: '#FDF8F0', docBg: '#FDF8F0', accent: '#B8503A', textColor: '#292524', imgData: art.ny_sheep || '', doubleBorder: true },
       { id: 'moon_lamb',    cat: '羊年插画', name: '月亮晚安小羊', badge: '温柔星月 · 致闪亮的你', bg: '#F8F4FC', docBg: '#F8F4FC', accent: '#6D28D9', textColor: '#1E293B', imgData: art.moon_lamb || '' },
@@ -3865,14 +4025,148 @@ window.PY2_IO = (() => {
 
   async function renderCardPngBytes(student, tpl, spec, opts) {
     const scale = 3;
-    const W = 420;
+    const W = spec.wMm >= 120 ? 520 : 450;
     const H = Math.round(W * (spec.hMm / spec.wMm));
     const canvas = document.createElement('canvas');
     canvas.width = W * scale; canvas.height = H * scale;
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
+    const ff = FONT_MAP[opts.font] || FONT_MAP.kai;
+    const isEn = student.style === 'english';
     const isBlank = Boolean(tpl.isBlank);
+    const sal = formatSalutation(student.name, opts.salMode, opts.stageSal, isEn);
+    const wish = (window.PY2_CORPUS && window.PY2_CORPUS.getStudentWish)
+      ? window.PY2_CORPUS.getStudentWish(student) : '稳步前行';
+    const lhRatio = Math.min(Number(opts.lineHeight || 1.48), spec.hMm <= 56 ? 1.44 : 1.54);
+
+    // Helper: draw cropped sheep/art into a box (bottom-right focal crop!)
+    const drawArtBox = async (src, x, y, bw, bh, r = 6) => {
+      if (!src) return;
+      try {
+        const img = await loadImage(src);
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(x, y, bw, bh, r) : ctx.rect(x, y, bw, bh);
+        ctx.clip();
+        const sw = img.width * 0.56, sh = img.height * 0.58;
+        const sx = img.width - sw, sy = img.height - sh;
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, bw, bh);
+        ctx.restore();
+      } catch {}
+    };
+
+    // Helper: draw auto-fitted generous indented Chinese body text
+    const drawBodyFit = (text, bx, by, bw, bh, maxStartFs = 20) => {
+      const indented = isEn ? String(text || '') : ('　　' + String(text || '').replace(/^[\s　]+/, ''));
+      let fs = opts.bodySize === 'auto' ? maxStartFs : Math.round(Number(opts.bodySize) * 1.65);
+      let lines = [];
+      while (fs >= 10.5) {
+        ctx.font = `500 ${fs}px ${ff}`;
+        lines = wrapLines(ctx, indented, bw, isEn);
+        if (lines.length * (fs * lhRatio) <= bh) break;
+        fs -= 0.5;
+      }
+      ctx.fillStyle = tpl.textColor || '#1E293B'; ctx.textAlign = 'left';
+      let cy = by;
+      const lh = fs * lhRatio;
+      lines.forEach(ln => { ctx.fillText(ln, bx, cy + fs); cy += lh; });
+      return cy;
+    };
+
+    // --- NEW VIRAL LAYOUT A/B/C: Ticket / Post / Hope ---
+    if ((tpl.layout === 'ticket' || tpl.layout === 'post' || tpl.layout === 'hope') && !opts.ecoPrint) {
+      if (tpl.layout === 'ticket') {
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#E3F1EC'); grad.addColorStop(0.7, '#EFF7F4'); grad.addColorStop(1, '#DCECE6');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(9, 9, W - 18, H - 18);
+        ctx.strokeStyle = '#2A6F68'; ctx.lineWidth = 2; ctx.strokeRect(9, 9, W - 18, H - 18);
+        const splitX = Math.round(W * 0.71);
+        ctx.save(); ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(splitX, 11); ctx.lineTo(splitX, H - 11); ctx.stroke(); ctx.restore();
+        // Ticket side notches
+        ctx.fillStyle = '#FFFFFF';
+        [0, W].forEach(nx => { ctx.beginPath(); ctx.arc(nx, H / 2, 10, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#2A6F68'; ctx.lineWidth = 1.6; ctx.stroke(); });
+        // Left header
+        ctx.fillStyle = '#1A4D48'; ctx.font = `900 18px ${ff}`; ctx.textAlign = 'left';
+        ctx.fillText('2026 → 2027', 22, 34);
+        ctx.fillStyle = '#FCEAE2'; ctx.fillRect(138, 17, 74, 20);
+        ctx.strokeStyle = '#D98A76'; ctx.lineWidth = 1; ctx.strokeRect(138, 17, 74, 20);
+        ctx.fillStyle = '#9E3424'; ctx.font = `800 12.5px ${ff}`; ctx.textAlign = 'center';
+        ctx.fillText(tpl.badge || '成长专列', 175, 32);
+        ctx.strokeStyle = 'rgba(42,111,104,0.35)'; ctx.beginPath(); ctx.moveTo(20, 42); ctx.lineTo(splitX - 10, 42); ctx.stroke();
+        let y = 48;
+        if (sal) { ctx.fillStyle = '#1A4D48'; ctx.font = `900 16px ${ff}`; ctx.textAlign = 'left'; ctx.fillText(sal + '：', 22, y + 15); y += 22; }
+        drawBodyFit(student.text, 22, y, splitX - 34, H - y - 24, 19.5);
+        const foot = [opts.teacher, opts.term].filter(Boolean).join(' · ');
+        if (foot) { ctx.fillStyle = '#476662'; ctx.font = `700 10.5px ${ff}`; ctx.textAlign = 'left'; ctx.fillText(foot, 22, H - 15); }
+        // Right stub
+        const sx = splitX + 10, sw = W - splitX - 24, artH = Math.round(H * 0.56);
+        await drawArtBox(tpl.imgData, sx, 18, sw, artH, 6);
+        ctx.strokeStyle = '#C24D3A'; ctx.lineWidth = 1.6; ctx.strokeRect(sx, 18, sw, artH);
+        ctx.fillStyle = '#B83B2A'; ctx.font = `900 18px ${ff}`; ctx.textAlign = 'center';
+        ctx.fillText(wish, splitX + (W - splitX - 9) / 2, artH + 44);
+        // Barcode
+        ctx.fillStyle = '#1A4D48';
+        for (let bx = sx + 8; bx < sx + sw - 8; bx += 5) { ctx.fillRect(bx, H - 28, (bx % 3 === 0 ? 3 : 1.5), 11); }
+      } else if (tpl.layout === 'post') {
+        ctx.fillStyle = '#FFFDF8'; ctx.fillRect(0, 0, W, H);
+        // Red-green airmail border stripes
+        ctx.save(); ctx.strokeStyle = '#C94A38'; ctx.lineWidth = 9; ctx.strokeRect(4, 4, W - 8, H - 8);
+        ctx.strokeStyle = '#246B4D'; ctx.setLineDash([16, 16]); ctx.strokeRect(4, 4, W - 8, H - 8); ctx.restore();
+        ctx.fillStyle = '#FFFDF8'; ctx.fillRect(10, 10, W - 20, H - 20);
+        ctx.strokeStyle = '#246B4D'; ctx.lineWidth = 1.4; ctx.strokeRect(10, 10, W - 20, H - 20);
+        const splitX = Math.round(W * 0.69);
+        ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = 'rgba(36,107,77,0.45)';
+        ctx.beginPath(); ctx.moveTo(splitX, 16); ctx.lineTo(splitX, H - 16); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = '#1E6346'; ctx.font = `900 16px ${ff}`; ctx.textAlign = 'left';
+        ctx.fillText('✉ 萌羊邮局', 22, 34);
+        ctx.fillStyle = '#B83B2A'; ctx.font = `800 12.5px ${ff}`;
+        ctx.fillText('★ ' + (tpl.badge || '寄往2027的成长祝福'), 112, 33);
+        ctx.strokeStyle = '#246B4D'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(20, 41); ctx.lineTo(splitX - 10, 41); ctx.stroke();
+        let y = 47;
+        if (sal) { ctx.fillStyle = '#1E6346'; ctx.font = `900 16px ${ff}`; ctx.fillText(sal + '：', 22, y + 15); y += 22; }
+        drawBodyFit(student.text, 22, y, splitX - 34, H - y - 24, 19.5);
+        const foot = [opts.teacher, opts.term].filter(Boolean).join(' · ');
+        if (foot) { ctx.fillStyle = '#5B7468'; ctx.font = `700 10.5px ${ff}`; ctx.textAlign = 'right'; ctx.fillText(foot, splitX - 12, H - 16); }
+        // Right postage stamp
+        const sx = splitX + 10, sw = W - splitX - 24, sh = H - 34;
+        ctx.fillStyle = '#FAF6EC'; ctx.fillRect(sx, 17, sw, sh);
+        ctx.save(); ctx.strokeStyle = '#C6B79B'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.8; ctx.strokeRect(sx, 17, sw, sh); ctx.restore();
+        await drawArtBox(tpl.imgData, sx + 6, 23, sw - 12, sh - 36, 4);
+        ctx.fillStyle = '#9A4A1C'; ctx.font = `900 17px ${ff}`; ctx.textAlign = 'center';
+        ctx.fillText(wish, sx + sw / 2, 17 + sh - 9);
+        ctx.fillStyle = 'rgba(255,253,248,0.88)'; ctx.beginPath(); ctx.arc(sx + sw - 16, 33, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#C94A38'; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.fillStyle = '#C94A38'; ctx.font = `900 10px ${ff}`; ctx.fillText('2027', sx + sw - 16, 37);
+      } else {
+        // Hope 4-char Tianzige grid
+        ctx.fillStyle = '#FFFEFA'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#B83B2A'; ctx.lineWidth = 2; ctx.strokeRect(10, 10, W - 20, H - 20);
+        ctx.fillStyle = '#B83B2A'; ctx.font = `900 18px ${ff}`; ctx.textAlign = 'left';
+        ctx.fillText(tpl.badge || '2027，老师希望你', 22, 38);
+        const chars = [...wish.padEnd(4, '顺')].slice(0, 4);
+        const cellSz = 26, gx0 = W - 22 - 4 * cellSz - 9;
+        chars.forEach((ch, idx) => {
+          const cx = gx0 + idx * (cellSz + 3), cy = 18;
+          ctx.strokeStyle = '#B83B2A'; ctx.lineWidth = 1.2; ctx.strokeRect(cx, cy, cellSz, cellSz);
+          ctx.fillStyle = '#A62619'; ctx.font = `900 18px "KaiTi","SimSun",serif`; ctx.textAlign = 'center';
+          ctx.fillText(ch, cx + cellSz / 2, cy + 20);
+        });
+        const artW = Math.round(W * 0.24), bodyW = W - artW - 46;
+        const fullTxt = (sal ? sal + '：' : '') + (student.text || '');
+        drawBodyFit(fullTxt, 22, 54, bodyW, H - 84, 19.5);
+        await drawArtBox(tpl.imgData, W - artW - 18, 56, artW, H - 88, 6);
+        ctx.save(); ctx.strokeStyle = '#D8A46F'; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(20, H - 28); ctx.lineTo(W - 20, H - 28); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = '#57534E'; ctx.font = `700 11px ${ff}`; ctx.textAlign = 'right';
+        ctx.fillText(opts.teacher || '期待你进步的老师', W - 22, H - 14);
+      }
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+      return new Uint8Array(await blob.arrayBuffer());
+    }
+
     ctx.fillStyle = (opts.ecoPrint || isBlank) ? '#FFFFFF' : (tpl.bg || '#FAF8F4');
     ctx.fillRect(0, 0, W, H);
 
@@ -3884,65 +4178,51 @@ window.PY2_IO = (() => {
         if (ir > cr) { sw = img.height * cr; sx = (img.width - sw) / 2; }
         else { sh = img.width / cr; sy = (img.height - sh) / 2; }
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
-        const veilAlpha = tpl.isCustomBg ? (opts.bgVeil ?? 0.55) : 0.22;
+        const veilAlpha = tpl.isCustomBg ? (opts.bgVeil ?? 0.55) : 0.28;
         ctx.fillStyle = `rgba(255,255,255,${veilAlpha})`;
-        ctx.fillRect(14, 14, W - 28, H - 28);
+        ctx.fillRect(10, 10, W - 20, H - 20);
       } catch {}
     }
 
     const accent = isBlank ? '#334155' : (tpl.accent || '#B8503A');
     if (!isBlank) {
       ctx.strokeStyle = opts.ecoPrint ? '#94A3B8' : accent;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(12, 12, W - 24, H - 24);
-      if (tpl.doubleBorder) { ctx.lineWidth = 0.8; ctx.strokeRect(17, 17, W - 34, H - 34); }
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(10, 10, W - 20, H - 20);
+      if (tpl.doubleBorder) { ctx.lineWidth = 0.8; ctx.strokeRect(14, 14, W - 28, H - 28); }
     } else if (opts.cutLine) {
       ctx.strokeStyle = '#CBD5E1'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1;
       ctx.strokeRect(4, 4, W - 8, H - 8); ctx.setLineDash([]);
     }
 
-    const ff = FONT_MAP[opts.font] || FONT_MAP.sans;
-    const padX = isBlank ? 24 : 30;
+    const padX = isBlank ? 18 : 22;
     const isLandArt = Boolean(tpl.imgData && !opts.ecoPrint && !isBlank && !tpl.isCustomBg && W > H * 1.15);
     const innerW = isLandArt ? Math.round((W - padX * 2) * 0.74) : (W - padX * 2);
-    let y = isBlank ? 34 : 42;
+    let y = isBlank ? 22 : 28;
 
-    if (tpl.badge && !isBlank) {
-      ctx.fillStyle = accent; ctx.font = `700 12.5px ${ff}`; ctx.textAlign = 'center';
-      ctx.fillText(tpl.badge, W / 2, y); y += 24;
+    if (tpl.badge && !isBlank && spec.hMm > 56) {
+      ctx.fillStyle = accent; ctx.font = `700 12px ${ff}`; ctx.textAlign = 'center';
+      ctx.fillText(tpl.badge, W / 2, y); y += 20;
     }
 
-    const isEn = student.style === 'english';
-    const sal = formatSalutation(student.name, opts.salMode, opts.stageSal, isEn);
     if (sal) {
-      ctx.fillStyle = accent; ctx.font = `900 ${Math.round(opts.nameSize * 1.6)}px ${ff}`; ctx.textAlign = 'left';
+      ctx.fillStyle = accent; ctx.font = `900 ${Math.round(opts.nameSize * 1.65)}px ${ff}`; ctx.textAlign = 'left';
       ctx.fillText(sal, padX, y + 8);
       if (opts.showSeal && student.oneChar && !isEn && !isBlank) {
-        const sx = W - padX - 34, sy = y - 14;
-        ctx.strokeStyle = '#B8503A'; ctx.lineWidth = 1.8; ctx.strokeRect(sx, sy, 32, 32);
-        ctx.fillStyle = '#B8503A'; ctx.font = `700 19px "KaiTi","SimSun",serif`;
+        const sx = W - padX - 30, sy = y - 12;
+        ctx.strokeStyle = '#B8503A'; ctx.lineWidth = 1.6; ctx.strokeRect(sx, sy, 28, 28);
+        ctx.fillStyle = '#B8503A'; ctx.font = `700 17px "KaiTi","SimSun",serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(student.oneChar, sx + 16, sy + 17); ctx.textBaseline = 'alphabetic';
+        ctx.fillText(student.oneChar, sx + 14, sy + 15); ctx.textBaseline = 'alphabetic';
       }
-      y += 34;
+      y += 26;
     }
 
     const hasPN = Boolean(opts.showParentNote && opts.parentNote);
     const hasSig = Boolean(opts.sigData);
-    const reserveBottom = (opts.showReceipt ? 54 : 26) + (hasPN ? 32 : 0) + (hasSig ? 34 : 0) + (tpl.imgData && H > W ? 58 : 18);
-    const maxBodyH = Math.max(80, H - y - reserveBottom);
-    const lhRatio = Number(opts.lineHeight || 1.62);
-    let fs = opts.bodySize === 'auto' ? 16.5 : Math.round(Number(opts.bodySize) * 1.48);
-    let lines = [];
-    while (fs >= 10) {
-      ctx.font = `500 ${fs}px ${ff}`;
-      lines = wrapLines(ctx, student.text || '', innerW, isEn);
-      if (lines.length * (fs * lhRatio) <= maxBodyH) break;
-      fs -= 0.6;
-    }
-    ctx.fillStyle = tpl.textColor || '#1E293B'; ctx.textAlign = 'left';
-    const lh = fs * lhRatio;
-    lines.forEach(ln => { ctx.fillText(ln, padX, y + fs); y += lh; });
+    const reserveBottom = (opts.showReceipt ? 46 : 22) + (hasPN ? 28 : 0) + (hasSig ? 30 : 0) + (tpl.imgData && H > W ? 48 : 12);
+    const maxBodyH = Math.max(70, H - y - reserveBottom);
+    y = drawBodyFit(student.text, padX, y, innerW, maxBodyH, 19.5);
 
     if (hasPN) {
       ctx.fillStyle = accent; ctx.font = `600 11px ${ff}`;
@@ -4053,21 +4333,21 @@ window.PY2_IO = (() => {
     termTitle: '2026–2027 学年第一学期',
     targetLen: 120,
     students: [],
-    // Card & Export Prefs (Default: 9.3 × 6.2 cm 横版小卡!)
-    specId: 'mini_h',
+    // Card & Export Prefs (Default: 9 × 5 cm 成长手册小卡 + 2027 成长专列车票 + 温润楷体!)
+    specId: 'ticket_9x5',
     customW: 90,
-    customH: 60,
-    _v23DefaultSpec: true,
-    tplId: 'mint_sheep',
+    customH: 50,
+    _v24HandbookSpec: true,
+    tplId: 'ticket_2027',
     tplCat: 'all',
     customBgData: '',
     bgVeil: 0.45,
     sigData: '',
     salMode: 'stage',
-    font: 'sans',
-    nameSize: 11.5,
+    font: 'kai',
+    nameSize: 10.5,
     bodySize: 'auto',
-    lineHeight: 1.62,
+    lineHeight: 1.48,
     showSeal: true,
     showReceipt: false,
     showParentNote: false,
@@ -4139,11 +4419,15 @@ window.PY2_IO = (() => {
         if (parsed && Array.isArray(parsed.students)) {
           state = { ...state, ...parsed };
           if (state.stageId === 'kinder') state.stageId = 'kinder_l';
-          if (!parsed._v23DefaultSpec) {
-            state.specId = 'mini_h';
+          if (!parsed._v24HandbookSpec) {
+            state.specId = 'ticket_9x5';
             state.customW = 90;
-            state.customH = 60;
-            state._v23DefaultSpec = true;
+            state.customH = 50;
+            state.tplId = 'ticket_2027';
+            state.font = 'kai';
+            state.nameSize = 10.5;
+            state.lineHeight = 1.48;
+            state._v24HandbookSpec = true;
           }
           return true;
         }
@@ -4191,43 +4475,134 @@ window.PY2_IO = (() => {
     saveState();
   }
 
+  // ---- Area-Aware Generous Typography Engine (readable big print on 9×5 & 13×6, ZERO bottom clipping!) ----
+  function calcAutoBodyPt(usableW, usableH, len, lh, isEn) {
+    const effLen = isEn ? Math.max(24, len * 0.56) : Math.max(28, len + 8);
+    const fillRatio = (usableH <= 35 && len > 105) ? 0.63 : (usableH <= 35 ? 0.70 : 0.75);
+    const charArea = (usableW * usableH * fillRatio) / effLen;
+    const rawMm = Math.sqrt(charArea / (lh * 1.06));
+    const pt = rawMm * 2.8346;
+    const maxPt = usableH >= 85 ? 12.6 : usableH >= 42 ? 11.2 : 9.2;
+    return Math.max(6.6, Math.min(maxPt, Number(pt.toFixed(1))));
+  }
+
   // ---- Card HTML Builder (shared by Live Dock AND A4 Sheet!) ----
   function buildCardHtml(s, tpl, spec, opts, interactive = true) {
     const isEn = s.style === 'english';
     const isBlank = Boolean(tpl.isBlank);
     const sal = IO.formatSalutation(s.name, opts.salMode, opts.stageSal, isEn);
-    const ff = IO.FONT_MAP[opts.font] || IO.FONT_MAP.sans;
+    const ff = IO.FONT_MAP[opts.font] || IO.FONT_MAP.kai;
     const len = (s.text || '').length;
+    const wish = C.getStudentWish(s);
+    const isSmallH = spec.hMm <= 56;
+    const baseLh = Math.min(Number(opts.lineHeight || 1.48), isSmallH ? 1.44 : 1.54);
+    const foot = [opts.teacher, opts.term].filter(Boolean).join(' · ');
+    const salPt = Math.min(Number(opts.nameSize || 10.5), isSmallH ? 9.6 : 11.2);
 
-    let bodyPt;
-    if (opts.bodySize === 'auto') {
-      const area = spec.wMm * spec.hMm;
-      if (area <= 6200) bodyPt = len > 220 ? 5.6 : len > 165 ? 6.2 : len > 120 ? 6.8 : len > 85 ? 7.5 : 8.2;
-      else if (area <= 12000) bodyPt = len > 240 ? 6.6 : len > 175 ? 7.3 : len > 130 ? 8.0 : 8.9;
-      else bodyPt = len > 260 ? 8.8 : len > 180 ? 10.2 : 11.8;
-    } else {
-      bodyPt = Number(opts.bodySize);
+    // --- SPECIAL VIRAL LAYOUT A: 2027 成长专列车票 ---
+    if (tpl.layout === 'ticket' && !opts.ecoPrint) {
+      const usableW = spec.wMm * 0.68 - 6;
+      const usableH = spec.hMm - (sal ? 18 : 13);
+      const bodyPt = opts.bodySize === 'auto' ? calcAutoBodyPt(usableW, usableH, len, baseLh, isEn) : Number(opts.bodySize);
+      const artStyle = tpl.imgData ? `background-image:url(${tpl.imgData});` : '';
+      return `<div class="pcard layout-ticket ${opts.cutLine ? 'cut-line' : ''}"
+        ${interactive ? `data-id="${s.id}"` : ''}
+        style="width:${spec.wMm}mm;height:${spec.hMm}mm;--c-accent:${tpl.accent};--c-text:${tpl.textColor};font-family:${ff};">
+        <div class="tk-frame">
+          <div class="tk-main">
+            <div class="tk-top"><span class="tk-yr">2026<em>→</em>2027</span><span class="tk-pill">${esc(tpl.badge || '成长专列')}</span></div>
+            ${sal ? `<div class="tk-sal" style="font-size:${salPt}pt;"><span>${esc(sal)}：</span></div>` : ''}
+            <div class="pc-body ${isEn ? 'en' : ''}" style="font-size:${bodyPt}pt;line-height:${baseLh};">${esc(s.text || '（待生成评语）')}</div>
+            ${opts.sigData ? `<div class="pc-sig-wrap"><img class="pc-sig-img" src="${opts.sigData}" alt="签名"></div>` : ''}
+            ${foot ? `<div class="tk-foot-line"><span>${esc(opts.teacher || '班主任寄语')}</span><span>${esc(opts.term || '')}</span></div>` : ''}
+          </div>
+          <div class="tk-stub">
+            <div class="tk-art-box" style="${artStyle}"></div>
+            <div class="tk-wish">${esc(wish)}</div>
+            <div class="tk-barcode"></div>
+          </div>
+        </div>
+      </div>`;
     }
-    const effLh = (opts.bodySize === 'auto' && len > 175 && spec.wMm * spec.hMm <= 6500)
-      ? Math.min(Number(opts.lineHeight || 1.62), 1.44)
-      : (opts.lineHeight || 1.62);
 
+    // --- SPECIAL VIRAL LAYOUT B: 2027 萌羊邮局航空信 ---
+    if (tpl.layout === 'post' && !opts.ecoPrint) {
+      const usableW = spec.wMm * 0.66 - 6;
+      const usableH = spec.hMm - (sal ? 17 : 12);
+      const bodyPt = opts.bodySize === 'auto' ? calcAutoBodyPt(usableW, usableH, len, baseLh, isEn) : Number(opts.bodySize);
+      const artStyle = tpl.imgData ? `background-image:url(${tpl.imgData});` : '';
+      return `<div class="pcard layout-post ${opts.cutLine ? 'cut-line' : ''}"
+        ${interactive ? `data-id="${s.id}"` : ''}
+        style="width:${spec.wMm}mm;height:${spec.hMm}mm;--c-accent:${tpl.accent};--c-text:${tpl.textColor};font-family:${ff};">
+        <div class="ps-inner">
+          <div class="ps-main">
+            <div class="ps-top"><span class="ps-brand">✉ 萌羊邮局</span><span class="ps-sub">★ ${esc(tpl.badge || '寄往2027的成长祝福')}</span></div>
+            ${sal ? `<div class="tk-sal" style="font-size:${salPt}pt;color:#1E6346;"><span>${esc(sal)}：</span></div>` : ''}
+            <div class="pc-body ${isEn ? 'en' : ''}" style="font-size:${bodyPt}pt;line-height:${baseLh};">${esc(s.text || '（待生成评语）')}</div>
+            ${opts.sigData ? `<div class="pc-sig-wrap"><img class="pc-sig-img" src="${opts.sigData}" alt="签名"></div>` : ''}
+            ${foot ? `<div class="pc-foot" style="color:#5B7468;">${esc(foot)}</div>` : ''}
+          </div>
+          <div class="ps-stub">
+            <div class="ps-stamp">
+              <div class="ps-postmark">2027</div>
+              <div class="ps-stamp-img" style="${artStyle}"></div>
+              <div class="ps-wish">${esc(wish)}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    // --- SPECIAL VIRAL LAYOUT C: 2027 老师希望你 · 田字格四字寄语 ---
+    if (tpl.layout === 'hope' && !opts.ecoPrint) {
+      const usableW = spec.wMm * 0.72 - 7;
+      const usableH = spec.hMm - 18;
+      const bodyPt = opts.bodySize === 'auto' ? calcAutoBodyPt(usableW, usableH, len, baseLh, isEn) : Number(opts.bodySize);
+      const artStyle = tpl.imgData ? `background-image:url(${tpl.imgData});` : '';
+      const chars = [...wish.padEnd(4, '顺')].slice(0, 4);
+      return `<div class="pcard layout-hope ${opts.cutLine ? 'cut-line' : ''}"
+        ${interactive ? `data-id="${s.id}"` : ''}
+        style="width:${spec.wMm}mm;height:${spec.hMm}mm;--c-accent:${tpl.accent};--c-text:${tpl.textColor};font-family:${ff};">
+        <div class="hp-inner">
+          <div class="hp-top">
+            <span class="hp-title">${esc(tpl.badge || '2027，老师希望你')}</span>
+            <div class="hp-grid4">${chars.map(ch => `<span class="hp-cell">${esc(ch)}</span>`).join('')}</div>
+          </div>
+          <div class="hp-mid">
+            <div class="pc-body ${isEn ? 'en' : ''}" style="font-size:${bodyPt}pt;line-height:${baseLh};">${sal ? `<strong style="color:#B83B2A;">${esc(sal)}：</strong>` : ''}${esc(s.text || '（待生成评语）')}</div>
+            <div class="hp-art" style="${artStyle}"></div>
+          </div>
+          <div class="hp-foot">
+            <span>${opts.sigData ? `<img class="pc-sig-img" style="max-height:5.5mm;" src="${opts.sigData}" alt="签名">` : '把肯定与新年期许，写给每一个孩子'}</span>
+            <span>${esc(opts.teacher ? opts.teacher : '期待你进步的老师')}</span>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    // --- CLASSIC & FULL-ART / BLANK / VECTOR TEMPLATES (upgraded larger legible font!) ---
     const hasBgImg = Boolean(tpl.imgData && !opts.ecoPrint && !isBlank);
     const isLandArt = hasBgImg && !tpl.isCustomBg && (spec.wMm > spec.hMm * 1.15);
+    const usableW = (spec.wMm - (isBlank ? 8 : 11)) * (isLandArt ? 0.75 : 1);
+    const usableH = spec.hMm - (isBlank ? 12 : 18) - (opts.showReceipt ? 7 : 0);
+    const bodyPt = opts.bodySize === 'auto'
+      ? calcAutoBodyPt(usableW, usableH, len, baseLh, isEn)
+      : Number(opts.bodySize);
+    const effLh = baseLh;
+
     const bgInline = hasBgImg
       ? `background-image:url(${tpl.imgData}); background-color:${tpl.bg};`
       : `background-color:${(opts.ecoPrint || isBlank) ? '#FFFFFF' : tpl.bg};`;
     const veilVal = tpl.isCustomBg ? (opts.bgVeil ?? 0.45) : (isLandArt ? 0.30 : 0.22);
-    const foot = [opts.teacher, opts.term].filter(Boolean).join(' · ');
 
     return `<div class="pcard ${tpl.vectorClass || ''} ${opts.cutLine ? 'cut-line' : ''} ${opts.ecoPrint ? 'eco' : ''}"
       ${interactive ? `data-id="${s.id}"` : ''}
       style="width:${spec.wMm}mm;height:${spec.hMm}mm;${bgInline}--c-accent:${tpl.accent};--c-text:${tpl.textColor};--veil:${veilVal};font-family:${ff};">
       ${hasBgImg ? '<div class="pcard-veil"></div>' : ''}
       <div class="pcard-inner ${tpl.doubleBorder && !isBlank ? 'dbl' : ''}">
-        ${tpl.badge && !isBlank ? `<div class="pc-badge">${esc(tpl.badge)}</div>` : ''}
+        ${tpl.badge && !isBlank && !isSmallH ? `<div class="pc-badge">${esc(tpl.badge)}</div>` : ''}
         ${sal ? `<div class="pc-hd">
-          <div class="pc-name" style="font-size:${opts.nameSize}pt;">${esc(sal)}</div>
+          <div class="pc-name" style="font-size:${salPt}pt;">${esc(sal)}</div>
           ${opts.showSeal && s.oneChar && !isEn && !isBlank ? `<span class="pc-seal">${esc(s.oneChar)}</span>` : ''}
         </div>` : ''}
         <div class="pc-body ${isEn ? 'en' : ''}" style="font-size:${bodyPt}pt;line-height:${effLh};${isLandArt ? 'padding-right:25%;' : ''}">${esc(s.text || '（待生成评语）')}</div>
@@ -4565,15 +4940,16 @@ window.PY2_IO = (() => {
       const boxH = Math.ceil(rawH * scale) + 6;
 
       const quickSizes = [
-        { id: 'mini_h',  lbl: '横版 9.3×6.2' },
-        { id: 'small_v', lbl: '竖版 6×10' },
-        { id: 'post_h',  lbl: '横版 13.5×9' },
-        { id: 'custom',  lbl: '自定义' },
+        { id: 'ticket_9x5', lbl: '手册 9×5' },
+        { id: 'strip_13x6', lbl: '宽条 13×6' },
+        { id: 'small_v',    lbl: '竖版 6×10' },
+        { id: 'custom',     lbl: '自定义' },
       ];
       const quickSkins = [
-        { id: 'mint_sheep', lbl: '青绿小羊' },
-        { id: 'ink_mount',  lbl: '青山国风' },
-        { id: 'blank_pure', lbl: '纯白贴纸' },
+        { id: 'ticket_2027', lbl: '成长车票' },
+        { id: 'post_2027',   lbl: '萌羊邮局' },
+        { id: 'mint_sheep',  lbl: '青绿小羊' },
+        { id: 'blank_pure',  lbl: '纯白贴纸' },
       ];
       const cmW = (spec.wMm / 10).toFixed(1).replace(/\.0$/, '');
       const cmH = (spec.hMm / 10).toFixed(1).replace(/\.0$/, '');
@@ -4584,7 +4960,8 @@ window.PY2_IO = (() => {
           </div>
           <div class="quick-skin-row">
             ${quickSkins.map(k => `<button class="qskin ${state.tplId === k.id ? 'active' : ''}" data-qskin="${k.id}">${k.lbl}</button>`).join('')}
-            <button class="qskin" id="dockDlPng" style="border-color:var(--indigo);color:var(--indigo);">下载此张PNG ↓</button>
+            <button class="qskin" id="dockFontToggle" title="一键切换温润楷体/清爽黑体">${state.font === 'kai' ? '楷体' : '黑体'}</button>
+            <button class="qskin" id="dockDlPng" style="border-color:var(--indigo);color:var(--indigo);">下载PNG ↓</button>
           </div>
           <div class="dock-size-bar">
             <span style="font-size:11px;font-weight:800;color:var(--text-muted);">尺寸</span>
@@ -4619,6 +4996,10 @@ window.PY2_IO = (() => {
 
       body.querySelectorAll('button[data-qskin]').forEach(b => {
         b.addEventListener('click', () => { state.tplId = b.dataset.qskin; saveState(); renderDock(); });
+      });
+      document.getElementById('dockFontToggle')?.addEventListener('click', () => {
+        state.font = state.font === 'kai' ? 'sans' : 'kai';
+        saveState(); renderDock(); toast(`卡片字体已切换为${state.font === 'kai' ? '温润楷体' : '清爽黑体'}`);
       });
       body.querySelectorAll('button[data-qsize]').forEach(b => {
         b.addEventListener('click', () => {
