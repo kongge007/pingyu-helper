@@ -3329,8 +3329,8 @@ window.PY2_ENGINE = (() => {
 
     const openMap = isEarlyChild ? C.OPENINGS_KINDER : C.OPENINGS;
     const closingMap = getClosingPools(termId, isEarlyChild, stageId);
-    const compatClose = Object.values(closingMap);
-    const compatOpen = Object.values(openMap);
+    const compatClose = Object.entries(closingMap).filter(([k]) => k !== 'onechar' && k !== 'grad_first').map(([, v]) => v);
+    const compatOpen = Object.entries(openMap).filter(([k]) => k !== 'onechar' && k !== 'grad_first').map(([, v]) => v);
 
     // Special style: 三行小诗体
     if (style === 'three_line') {
@@ -3456,12 +3456,20 @@ window.PY2_ENGINE = (() => {
       edgePart = pickedEdges.join('');
     }
 
-    // 6) Closing (early childhood vs school short & full pools!)
+    // 6) Closing (expanded 24+ unique short closings so 46-student classes stay anti-dup even at 80 words!)
     const SHORT_CLOSE_T1 = isEarlyChild ? [
       '祝宝贝寒假吃好睡好，开春回来抱抱长高了的你！',
       '愿小宝贝新年平安健康、每天笑哈哈！',
       '祝宝贝寒假快乐玩耍，春天幼儿园见！',
       '愿宝贝新岁吃得香睡得甜、快乐长高高！',
+      '祝小可爱寒假开心顺遂，新学期继续一起玩！',
+      '愿宝贝在暖暖的冬天里平安健康、天天开心！',
+      '祝小宝贝新年快乐，开春带着灿烂笑脸回来哦！',
+      '愿宝贝寒假被满满的爱包围，健康茁壮长大！',
+      '祝小家伙新年喜乐无忧，春天我们再相聚！',
+      '愿可爱的宝贝寒假平安欢喜，新学期更棒哦！',
+      '祝宝贝新年福气满满，吃得香甜、玩得尽兴！',
+      '愿小宝贝寒假多晒太阳多欢笑，开春幼儿园见！',
     ] : [
       '祝寒假愉快，新学期继续加油！',
       '愿你寒假平安顺遂，开学更进一步！',
@@ -3469,30 +3477,66 @@ window.PY2_ENGINE = (() => {
       '愿你假期舒心快乐，新学期稳步向前！',
       '祝寒假快乐成长，春天见！',
       '愿你新的一年平安喜乐、越来越稳！',
+      '祝假期安康顺心，开春遇见更好的自己！',
+      '愿你寒假自在舒展，新学期闪闪发光！',
+      '祝新年万事顺意，开学带着朝气归来！',
+      '愿你假期多读书多运动，春来更添风采！',
+      '祝寒假温馨快乐，新学期继续绽放光芒！',
+      '愿你在冬日暖阳里积蓄力量，开学更出色！',
+      '祝全家新春安康，愿你新岁一路向阳！',
+      '愿你假期松弛有度，新学期稳稳奔赴新目标！',
+      '祝寒假收获满满欢笑，开春校园再相见！',
+      '愿你2027步履不停，每天都有新惊喜！',
+      '祝新年平安喜乐，新学期继续保持热爱！',
+      '愿你寒假舒心安然，开学交出更亮眼的答卷！',
+      '祝假期自在充实，愿你永远眼中有光！',
+      '愿你新年心想事成，新学期再上新台阶！',
+      '祝寒假欢喜顺遂，老师等着看你的新变化！',
+      '愿你度过温暖丰盈的假期，开春继续出发！',
+      '祝新春吉祥如意，愿你新学期从容自信！',
+      '愿你寒假安康快乐，带着好心情迎接春天！',
     ];
     const SHORT_CLOSE_T2 = stageId === 'kinder_l' ? [
       '祝宝贝大班毕业快乐，九月背上小书包自信迈进小学！',
       '愿可爱的毕业生暑假平安快乐，在小学新天地继续闪闪发光！',
       '祝毕业快乐、勇敢飞翔，九月成为光荣的小学生！',
+      '愿小宝贝带着勇气与欢笑从大班毕业，小学生活一切顺遂！',
+      '祝大班毕业快乐，愿你在小学新校园收获满满友谊与成长！',
+      '愿可爱的小毕业生暑假安康开心，九月灿烂启航！',
     ] : isEarlyChild ? [
       '祝宝贝暑假开心平安，九月升班见！',
       '愿小宝贝盛夏吃好睡好、快乐长一岁！',
       '祝宝贝暑假玩得痛快，新班级更棒哦！',
+      '愿宝贝夏天平安健康，九月带着新本领回来！',
+      '祝小宝贝盛夏欢喜无忧，快乐升大一岁！',
+      '愿小可爱暑假开心成长，秋天幼儿园再见！',
     ] : [
       '祝暑假愉快，新年级继续闪光！',
       '愿你暑假平安充实，新学期再创佳绩！',
       '祝假期快乐成长，奔赴更美的新程！',
       '愿你暑假收获满满，开学更进一步！',
+      '祝盛夏安康顺遂，新学年开启新精彩！',
+      '愿你假期自在充实，九月遇见更棒的自己！',
+      '祝暑假开心阅读多运动，新学期神采奕奕！',
+      '愿你在盛夏积蓄能量，九月稳稳迈向新高度！',
+      '祝假期平安喜乐，新年级继续保持这份热爱！',
+      '愿你度过明朗愉快的暑假，新学年扬帆起航！',
+      '祝暑假顺心如意，老师期待你更高的成长！',
+      '愿你盛夏丰盈舒展，新学期继续向光而行！',
+      '祝假期快乐充实，新年级写出更精彩的篇章！',
+      '愿你暑假平安健康，九月带着底气再出发！',
+      '祝盛夏自在欢喜，愿你每一步都走得踏实！',
+      '愿你暑假张弛有度，新学年收获更多掌声！',
     ];
     let closing = '';
     if (targetLen <= 100) {
-      closing = pickFromPool(termId === 'term2' ? SHORT_CLOSE_T2 : SHORT_CLOSE_T1, usedCounts, seed + 109);
+      closing = pickFromPool(termId === 'term2' ? SHORT_CLOSE_T2 : SHORT_CLOSE_T1, usedCounts, seed + 109, new Set(), compatClose);
     } else {
       const closePool = closingMap[style] || closingMap.warm;
       closing = pickFromPool(closePool, usedCounts, seed + 109, new Set(), compatClose);
     }
 
-    // 7) Strict Budget-Aware Assembly (keeps complete fluent sentences within targetLen ±10!)
+    // 7) Strict Budget-Aware Assembly (keeps complete fluent sentences within targetLen ±10, never ultra-short 40-char stubs!)
     const maxBudget = targetLen + 10;
     let head = opening.trim();
     const mid = [...bodyParts];
@@ -3501,6 +3545,20 @@ window.PY2_ENGINE = (() => {
     if (edgePart) mid.push(edgePart);
 
     const curLen = () => head.length + mid.join('').length + closing.length;
+
+    // Pad Pass: if 80-120字 result came out too short (< targetLen - 16), add one more positive tag sentence so it stays rich & close to targetLen!
+    if (curLen() < targetLen - 16 && orderedPos.length > bodyParts.length) {
+      for (let pi = bodyParts.length; pi < orderedPos.length && curLen() < targetLen - 14; pi++) {
+        const pool = C.TAG_SENTENCES[orderedPos[pi]];
+        if (pool && pool.length) {
+          const extra = ensurePeriod(pickFromPool(pool, usedCounts, seed + pi * 23 + 13));
+          if (curLen() + extra.length <= maxBudget + 4) {
+            bodyParts.push(extra);
+            mid.splice(bodyParts.length - 1, 0, extra);
+          }
+        }
+      }
+    }
 
     // Trim Pass 1: drop extra positive body sentences down to 1
     while (curLen() > maxBudget && bodyParts.length > 1) {
@@ -4145,8 +4203,8 @@ window.PY2_IO = (() => {
         start = r + 1;
         nameCol = nIdx;
         genderCol = cells.findIndex(h => /(性别|男女|Gender)/i.test(h));
-        gradeCol = cells.findIndex(h => /(成绩|等级|表现|评价|总评|Grade)/i.test(h));
-        detailCol = cells.findIndex(h => /(事例|备注|特点|评语|补充|说明|Detail)/i.test(h));
+        detailCol = cells.findIndex(h => /(小事|事例|日常|细节|备注|特点|闪光|亮点|评语|补充|说明|Detail|Note)/i.test(h));
+        gradeCol = cells.findIndex((h, idx) => idx !== detailCol && /(成绩|等级|档次|表现|评价|总评|分数|Grade|Level|Score)/i.test(h));
         break;
       }
     }
@@ -4189,11 +4247,14 @@ window.PY2_IO = (() => {
       }
       let grade = 'none';
       if (gradeCol >= 0 && r[gradeCol]) {
-        const gv = String(r[gradeCol]);
-        if (/优|拔尖|A/.test(gv)) grade = 'top';
-        else if (/进/.test(gv)) grade = 'up';
-        else if (/稳|良|中|B/.test(gv)) grade = 'steady';
-        else if (/潜|待|C/.test(gv)) grade = 'potential';
+        const gv = String(r[gradeCol]).trim();
+        const num = Number(gv);
+        if (!Number.isNaN(num) && /^\d+(\.\d+)?$/.test(gv)) {
+          grade = num >= 90 ? 'top' : num >= 80 ? 'steady' : num >= 70 ? 'up' : 'potential';
+        } else if (/优|拔尖|名列|尖子|^A/i.test(gv)) grade = 'top';
+        else if (/进|提升|上升|逆袭/.test(gv)) grade = 'up';
+        else if (/稳|良|中|^B/i.test(gv)) grade = 'steady';
+        else if (/潜|待|弱|差|加油|后进|^C|^D/i.test(gv)) grade = 'potential';
       }
       res.push({ name: nm, gender, grade, detail: detailCol >= 0 ? String(r[detailCol] || '').trim() : '' });
     }
@@ -5709,46 +5770,147 @@ window.PY2_IO = (() => {
     if (e.dataTransfer.files[0]) await doImportFile(e.dataTransfer.files[0]);
   });
   rmFileIn.addEventListener('change', async () => { if (rmFileIn.files[0]) await doImportFile(rmFileIn.files[0]); rmFileIn.value = ''; });
+  // Intelligent Excel/CSV import profile matcher (grade + real detail -> accurate archetype + stage-valid tags!)
+  const DETAIL_TAG_RULES = [
+    { re: /(午餐|光盘|挑食|餐盘)/, tags: ['光盘用餐', '做事有序'] },
+    { re: /(早读|朗读|书|阅读|课外)/, tags: ['阅读写作', '爱预习'] },
+    { re: /(值日|黑板|玻璃|门窗|劳动|打扫|桌椅|桌面|收拾|一尘不染)/, tags: ['劳动参与', '做事有序', '认真负责'] },
+    { re: /(跳绳|篮球|运动|跑步|体育)/, tags: ['体育锻炼', '遇难坚持'] },
+    { re: /(做操|两操|队列|站姿)/, tags: ['两操规范', '体育锻炼'] },
+    { re: /(问好|笑眯眯)/, tags: ['开朗外向', '尊重他人'] },
+    { re: /(体贴|尊重|倾听|安静)/, tags: ['尊重他人', '善于思考'] },
+    { re: /(搬水|帮|捡|分享|合作|配合|队友|同桌)/, tags: ['乐于助人', '善于合作', '关心集体'] },
+    { re: /(数学|口算|难题|算)/, tags: ['数学逻辑', '善于思考'] },
+    { re: /(错题|订正)/, tags: ['主动订正', '学习自觉'] },
+    { re: /(科学|实验|提问|为什么)/, tags: ['科学探索', '爱提问题'] },
+    { re: /(收发作业|不漏交|作业)/, tags: ['作业认真', '认真负责'] },
+    { re: /(举手|发言|大方|表达)/, tags: ['积极发言', '表达更自信'] },
+    { re: /(合唱|节奏|音乐|唱歌)/, tags: ['音乐表演', '表达更自信'] },
+    { re: /(画|美术|手工)/, tags: ['绘画艺术', '手工实践'] },
+    { re: /(争执|道歉|情绪|冷静)/, tags: ['情绪更平和', '诚实守信'] },
+    { re: /(转来|新朋友|融入)/, tags: ['适应新集体', '乐于助人'] },
+    { re: /(字迹|书写|清秀|工整)/, tags: ['字迹工整', '作业认真'] },
+    { re: /(校服|整整齐齐|条理)/, tags: ['做事有序', '认真负责'] },
+    { re: /(提升|进步|快了)/, tags: ['成绩稳步升', '学习更主动'] },
+  ];
+
+  function inferStudentFromImport(it, i) {
+    const isEarly = ['nursery', 'kinder', 'kinder_s', 'kinder_m', 'kinder_l'].includes(state.stageId);
+    const groups = C.getTagGroups(state.stageId);
+    const validSet = new Set(groups.flatMap(g => g.tags));
+    const posGroups = groups.filter(g => !g.isEdge);
+    const det = String(it.detail || '').trim();
+    const rawGrade = it.grade && it.grade !== 'none' ? it.grade : '';
+    const finalGrade = isEarly ? 'none' : (rawGrade || 'steady');
+
+    // 1. Match archetype intelligently from detail + grade (never blind i % 12 contradicting grade!)
+    let archId = '';
+    if (/(争执|道歉|脾气|急)/.test(det)) archId = 'temper';
+    else if (/(作业速度|拖|磨蹭)/.test(det) && finalGrade === 'potential') archId = 'procrast';
+    else if (/(实验|科学|提问|为什么)/.test(det)) archId = 'curious';
+    else if (/(合唱|跳绳|篮球|体育|做操|两操|画|音乐)/.test(det)) archId = finalGrade === 'potential' ? 'motor' : 'talent';
+    else if (/(转来|新朋友)/.test(det)) archId = 'newcomer';
+    else if (/(安静|倾听|字迹|清秀)/.test(det) && finalGrade !== 'potential') archId = finalGrade === 'top' ? 'leader' : 'quiet';
+    else if (/(搬水|帮|捡|值日|午餐|光盘|门窗|桌椅|玻璃|体贴|问好)/.test(det) && finalGrade !== 'top') archId = 'helper';
+    else if (/(提升|进步|大方|错题|口算|讲清)/.test(det) && finalGrade === 'up') archId = 'comeback';
+
+    if (!archId) {
+      const byGrade = {
+        top:       ['leader', 'curious', 'quiet', 'helper'],
+        up:        ['comeback', 'newcomer', 'talent', 'curious'],
+        steady:    ['helper', 'quiet', 'careless', 'talent', 'unbalanced'],
+        potential: ['motor', 'procrast', 'temper', 'careless', 'unbalanced'],
+      };
+      const pool = byGrade[rawGrade] || C.ARCHETYPES.map(x => x.id);
+      archId = pool[i % pool.length];
+    }
+    const a = C.ARCHETYPES.find(x => x.id === archId) || C.ARCHETYPES[i % C.ARCHETYPES.length];
+
+    // 2. Match concrete tags from detail + grade + archetype, strictly valid for current stage!
+    const picked = [];
+    const addTag = (t) => { if (t && validSet.has(t) && !picked.includes(t)) picked.push(t); };
+
+    if (det) {
+      DETAIL_TAG_RULES.forEach(rule => {
+        if (rule.re.test(det)) rule.tags.forEach(addTag);
+      });
+    }
+    if (!isEarly) {
+      if (rawGrade === 'top') { addTag(['学习自觉', '上课专注', '举一反三'][i % 3]); addTag('作业认真'); }
+      else if (rawGrade === 'up') { addTag('成绩稳步升'); addTag(['学习更主动', '书写有进步', '表达更自信'][i % 3]); }
+      else if (rawGrade === 'steady') { addTag(['上课专注', '做事更沉稳', '认真负责'][i % 3]); }
+      else if (rawGrade === 'potential') {
+        addTag(['乐于助人', '活泼热情', '勇于尝试', '接受建议'][i % 4]);
+        addTag(['需专注稳住心', '需提速收心', '需细心防漏题', '需稳住情绪'][i % 4]);
+      }
+    }
+    a.tags.forEach(t => { if (picked.length < 4) addTag(t); });
+
+    // Ensure non-school stages (nursery / kinder / vocational) always get 3 stage-matched positive tags
+    if (picked.length < 3 && posGroups.length) {
+      for (let g = 0; g < posGroups.length && picked.length < 3; g++) {
+        const arr = posGroups[g].tags || [];
+        if (arr.length) addTag(arr[(i + g * 2) % arr.length]);
+      }
+    }
+    // Keep at most 4 crisp tags (prioritizing detail-matched + grade-matched + max 1 edge tag)
+    const posPicked = picked.filter(t => !C.GROWTH_EDGE_TAGS.has(t));
+    const edgePicked = picked.filter(t => C.GROWTH_EDGE_TAGS.has(t));
+    const finalTags = rawGrade === 'potential'
+      ? [...posPicked.slice(0, 3), ...edgePicked.slice(0, 1)]
+      : [...posPicked.slice(0, 3), ...(rawGrade === 'top' ? [] : edgePicked.slice(0, 1))].slice(0, 4);
+
+    return {
+      id: makeId(), name: it.name, gender: it.gender || '通用',
+      archetype: a.id, grade: isEarly ? 'none' : (rawGrade || a.grade),
+      style: state.stageId === 'bilingual' ? 'english' : 'warm',
+      tags: finalTags, detail: det,
+      oneChar: a.ch, seed: i, text: '', _opening: '', _closing: '', status: 'empty'
+    };
+  }
+
   async function doImportFile(file) {
     try {
       const list = await IO.importStudentFile(file);
       if (!list.length) { toast('未识别到有效学生姓名'); return; }
-      const archList = C.ARCHETYPES;
-      state.students = list.map((it, i) => {
-        const a = archList[i % archList.length];
-        return {
-          id: makeId(), name: it.name, gender: it.gender || '通用',
-          archetype: a.id, grade: it.grade || a.grade,
-          style: state.stageId === 'bilingual' ? 'english' : 'warm',
-          tags: a.tags.slice(0, 3), detail: it.detail || '',
-          oneChar: a.ch, seed: i, text: '', _opening: '', _closing: '', status: 'empty'
-        };
+      state.students = list.map((it, i) => inferStudentFromImport(it, i));
+      E.generateBatch(state.students, state.students.map(s => s.id), {
+        stageId: state.stageId, termId: state.termId, targetLen: state.targetLen, globalSeed: 1
       });
+      const detCnt = state.students.filter(s => s.detail).length;
       focusedId = state.students[0].id; checkedIds.clear(); pastedIds.clear();
       saveState(); document.getElementById('rosterModal').classList.remove('show'); renderAll();
-      toast(`已自动录入 ${list.length} 名学生！点“进入评语创作台”即可全班一键生成`);
+      toast(`已自动录入 ${list.length} 人（匹配 ${detCnt} 条真实小事与专属标签），已一键生成全班初稿！`);
     } catch (err) { toast('导入失败：' + (err.message || '请改用 CSV 或粘贴姓名')); }
   }
   document.getElementById('rmPasteBtn').addEventListener('click', () => {
     const raw = document.getElementById('rmPasteTxt').value.trim();
     if (!raw) { toast('请先粘贴学生姓名'); return; }
+    const baseIdx = state.students.length;
     const rows = raw.split(/\r?\n/).map(ln => ln.trim()).filter(Boolean).map((ln, i) => {
       const parts = ln.split(/[\t,，\s]+/);
       const name = parts[0].replace(/^\d+[\.、]+/, '').trim();
-      let gender = '通用';
-      if (parts[1] && /男/.test(parts[1])) gender = '男'; else if (parts[1] && /女/.test(parts[1])) gender = '女';
-      return {
-        id: makeId(), name, gender, archetype: 'leader', grade: 'none',
-        style: state.stageId === 'bilingual' ? 'english' : 'warm',
-        tags: [], detail: parts.slice(2).join(' '), oneChar: '', seed: i, text: '', _opening: '', _closing: '', status: 'empty'
-      };
-    }).filter(x => x.name);
+      let gender = '通用', grade = 'none', restStart = 1;
+      if (parts[1] && /^(男|女|M|F)$/i.test(parts[1])) {
+        gender = /男|M/i.test(parts[1]) ? '男' : '女';
+        restStart = 2;
+      }
+      if (parts[restStart] && /^(优|良|中|稳|进|潜|拔尖|进步|潜力|A|B|C)$/i.test(parts[restStart])) {
+        const gv = parts[restStart];
+        grade = /优|拔尖|A/i.test(gv) ? 'top' : /进/.test(gv) ? 'up' : /稳|良|中|B/i.test(gv) ? 'steady' : 'potential';
+        restStart++;
+      }
+      return name ? inferStudentFromImport({ name, gender, grade, detail: parts.slice(restStart).join(' ') }, baseIdx + i) : null;
+    }).filter(Boolean);
     if (!rows.length) return;
     state.students = state.students.concat(rows);
+    E.generateBatch(state.students, rows.map(r => r.id), {
+      stageId: state.stageId, termId: state.termId, targetLen: state.targetLen, globalSeed: 1
+    });
     focusedId = rows[0].id;
     document.getElementById('rmPasteTxt').value = '';
     saveState(); document.getElementById('rosterModal').classList.remove('show'); renderAll();
-    toast(`已追加 ${rows.length} 名学生`);
+    toast(`已追加 ${rows.length} 名学生并自动匹配标签与初稿`);
   });
 
   /* LITE_OMIT_BACKUP_START
