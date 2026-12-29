@@ -421,6 +421,8 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
 .st-pill.active { background: var(--brand); color: #FFF; }
 .st-pill.en-pill { color: var(--indigo); background: var(--indigo-soft); }
 .st-pill.en-pill.active { background: var(--indigo); color: #FFF; }
+.st-pill[data-style="grad_first"] { color: #9A3412; background: #FFF1E6; }
+.st-pill[data-style="grad_first"].active { background: var(--brand); color: #FFF; }
 
 .tg-row { display: flex; align-items: flex-start; gap: 8px; }
 .tg-lbl { width: 58px; flex-shrink: 0; font-size: 0.7375rem; font-weight: 800; padding-top: 4px; }
@@ -1145,7 +1147,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
 
       <div class="ed-card">
         <div class="sec-lbl">
-          <span>评语风格（6 大实用爆款文风 · 含 2027 羊年 / 古诗词 / 名言 / 三明治）</span>
+          <span>评语风格（7 大实用爆款文风 · 含毕业班40个第一名 / 2027羊年 / 古诗词 / 三明治）</span>
         </div>
         <div class="style-grid" id="edStyles"></div>
       </div>
@@ -1262,10 +1264,11 @@ window.PY2_CORPUS = (() => {
     { id: 'term2', name: '下学期（暑假/升学）', label: '2026–2027 学年第二学期' },
   ];
 
-  // 3. 10 大爆款评语风格（评论区实锤全补齐！）
+  // 3. 11 大爆款评语风格（含独家「毕业班·40个第一名」催泪视角！）
   const STYLES = [
     { id: 'warm',        name: '暖心活人感',   desc: '像真人班主任当面微笑聊天，有细节有温度' },
     { id: 'sandwich',    name: '先夸后劝(三明治)', desc: '上层先夸闪光点 → 中间轻提1个小建议 → 下层暖心鼓励，家长爱看' },
+    { id: 'grad_first',  name: '毕业班·40个第一名', desc: '“山顶不止一个”毕业班专属：为每人颁发独特赛道第一名 + 最后一学期深情鼓励' },
     { id: 'sheep2027',   name: '2027 羊年',    desc: '温柔小羊意象 + 规范正向贺岁祝福' },
     { id: 'poetic',      name: '古诗词嵌评',   desc: '按性格自然嵌入经典诗句，文气雅致不撞句' },
     { id: 'quote_style', name: '名言警句风',   desc: '经典格言开篇 + 写实细节 + 笃定收尾' },
@@ -1297,10 +1300,138 @@ window.PY2_CORPUS = (() => {
     '闪闪发光','满载而归','踏实上进','持之以恒','友爱同行','一丝不苟',
     '妙笔生花','乐于担当','奇思妙想','活力四射','向阳而生','前程似锦',
     '勇敢表达','温暖善良','从容有序','锐意进取','平安喜乐','未来可期',
+    '自成峰顶','独一无二','向山而行','满分人生','不负盛夏','星辰大海',
   ];
+
+  // 18. 独家「毕业班 · 我们班有 40 个第一名」专属语料库（“山顶不止一个”视角）
+  const GRAD_FIRST_CORPUS = {
+    wishes: ['自成峰顶','独一无二','向山而行','满分人生','不负盛夏','闪闪发光','心有暖阳','前程似锦'],
+    detailWrappers: [
+      d => `如果毕业前的考卷不止考语数英，也考“${d}”，那这道题你早就是我们班当之无愧的第一名。`,
+      d => `假如人生的考卷是一道道不同的题，考到“${d}”这一问时，你早就稳稳交出了满分答卷。`,
+      d => `分数单写不下“${d}”这样动人的瞬间，可如果世界按这把尺子打分，你早就站在了第一名的位置。`,
+      d => `如果考试考的是“${d}”，老师第一个把红花和第一名颁给你。`,
+    ],
+    byArchetype: {
+      quiet: [
+        '从不太抢着举手发言的你，心里却装着一片安静清澈的湖。或许未来的某一天，就是曾经害羞低头的你，站上自己的讲台完成一堂满分的公开课。',
+        '如果考卷考的是谁最沉得住气、谁能在一片喧闹里把一页字写得像微风拂过，那这张静水流深的卷子，你是我们班妥妥的第一名。',
+        '世界总是先听见响亮的声音，可如果考试考的是温柔与耐心、考的是谁最懂得安静倾听别人，那这门没有满分的课，你早就拿了第一名。',
+      ],
+      motor: [
+        '如果人生的考卷考的不是谁坐得最久，而是谁能把热忱跑成一场不放弃的马拉松，那操场上永远迎着风往前冲的你，早就稳稳拿了第一名。',
+        '哪怕八百米起跑时不在最前面，可咬着牙跑完每一程的韧劲，比一时的快慢更动人。在热爱生活这张大卷子上，你一直都是第一名。',
+        '如果考卷考的是谁最有生命力、谁总能用一腔热乎劲儿点燃一整间教室，那活力满满的你，早就替自己赢下了满分。',
+      ],
+      helper: [
+        '如果考试考的是谁最懂得不动声色地照亮身边人，考的是没人盯着时也会把教室整理妥帖，那这门没有标准答案的考题，你早就是我们班的第一名。',
+        '如果考卷考的是煮一碗热面、照顾身边人、把平凡日子过得温暖踏实，那善良细心的你，一定是第一个交出满分答卷的人。',
+        '成绩单写不下你顺手扶起的椅子和每次帮同学搭把手的温柔，可如果人生考的是体贴与担当，你早已站在了顶峰。',
+      ],
+      leader: [
+        '如果考卷考的不是独自跑得多快，而是怎么带着身边的人一起稳稳向前，那把优秀活成一种温和担当的你，交出的答卷比分数更漂亮。',
+        '大家都夸你稳重省心，可老师更佩服的，是你在无数平凡日子里守住底线的自律。这份不动声色的定力，让你在人生的长跑里永远是第一名。',
+        '如果成长的考卷考的是让人放心与值得托付，那这几年里始终有始有终的你，早已是我们班当之无愧的第一名。',
+      ],
+      careless: [
+        '如果考卷不按刻板步骤打分，而是考谁能在拐弯处灵光一现、想到别人没走过的新解法，那脑筋灵活有趣的你，早就拿下了属于自己的第一名。',
+        '你就像揣着一把总能打开新大门的钥匙，偶尔漏掉一两处小细节没关系，只要在落笔前多停两秒，你本就有着站上顶峰的天分。',
+        '如果考试考的是谁对难题不怕拐弯、敢于换个角度破局，那灵气十足的你，早就写下了最漂亮的答案。',
+      ],
+      comeback: [
+        '如果考卷考的是谁能一次次推倒重来、把慢半拍走成稳一步，那多花了力气却从没停下脚步的你，在自己的赛道上早就是第一名。',
+        '也许这一程你不是跑得最轻松的那一个，但你从没被一时的分数吓退过。如果人生考的是后劲与骨气，你早就赢过了太多人。',
+        '翻看你一路走来的脚印，每一次咬牙追上来的瞬间都在发光。如果考试考的是破茧向上的韧劲，你就是我们班最燃的第一名。',
+      ],
+      curious: [
+        '假如考试考的是谁对世界保有最多好奇、敢在沉默里第一个抛出“为什么”，那你眼里的亮光，早就替你赢下了这张满分答卷。',
+        '课本的边界关不住你的想象力，如果人生的考卷考的是探索未知的勇气，那爱刨根问底的你，早就是当之无愧的第一名。',
+        '四十道考题里，总有一道留给敢仰望星空、不停发问的人，而你在那片天地里，早就稳稳领跑。',
+      ],
+      unbalanced: [
+        '如果四十位同学的考卷本来就是四十道不同的题，那在你眼里有光、思维发亮的那门热爱里，你早就是无可替代的第一名。',
+        '偏科从不意味着不够好，它只是提前替你标出了天赋所在的坐标。守住你的锋芒，再给薄弱处多留一点耐心，未来的舞台一定有你。',
+        '如果世界不拿同一把尺子衡量所有人，而是看谁能把最擅长的事做到极致，那手握独特长板的你，早已拿到了通往顶峰的入场券。',
+      ],
+      talent: [
+        '分数框不住你画笔下的色彩、跑道上的风声与舞台上的光芒，如果考卷考的是把热爱的东西做到闪闪发光，那这门独属于你的科目，你是稳稳的第一名。',
+        '如果四十个人手里的考卷各不相同，那在艺术、运动与表达的赛场上，自信舒展的你早已交出了最惊艳的满分。',
+        '你让老师看到，成长从来不止黑板和试卷一种模样。带着你身上这份挡不住的灵气与热爱，你注定会在自己的天地里发光。',
+      ],
+      procrast: [
+        '有人习惯急着抢跑，而你教会了老师什么叫“不急不躁，按自己的花期慢慢绽放”。一旦找准节奏、愿意启动，你的专注和潜力从不输任何人。',
+        '如果考卷考的不是起步有多快，而是摔倒或慢拍后依然肯笑着接住建议、重新出发，那心里始终藏着光亮的你，在成长这条路上早就拿了第一名。',
+        '你并不缺聪明与善良，缺的只是再往前多推自己一把的果断。相信我，当你把拖延换成立刻行动，你会亲手站上属于自己的第一名。',
+      ],
+      temper: [
+        '如果考卷考的是赤诚待人、敢爱敢闯，考的是哪怕拌过嘴也能坦荡伸手和好的真性情，那这份滚烫的少年气，就是你拿第一名的底气。',
+        '你的直爽与热心总能感染身边人，如今还学会了在着急时先深呼吸稳一稳。如果成长考的是认识自己、温柔变强，你已经拿了满分。',
+        '风风火火的你藏着一颗最仗义的心，只要给这份冲劲加上一点沉静与倾听，未来的路上你一定能跑成最亮眼的第一名。',
+      ],
+      newcomer: [
+        '从初见时的小心翼翼，到如今大方融入、收获真挚友谊，如果考卷考的是适应新世界与温柔生长的勇气，你这一程早就是第一名。',
+        '你像一颗落进新土壤就努力扎根的小种子，悄悄吸收着阳光和善意。在勇敢打开自己这件事上，你已经交出了最动人的满分答卷。',
+        '不管走到哪一个集体，你身上的真诚与包容都会替你赢来掌声，这份让人如沐春风的能力，本就是最稀缺的第一名。',
+      ],
+    },
+    kinderTracks: [
+      '如果成长的考卷不止考认字算数，而是考谁把小玩具收得最整齐、把拥抱和笑声分给最多小伙伴，那即将大班毕业的你，早就稳稳拿了第一名。',
+      '有的小花春天开，有的小花夏天亮，在大班这片小花园里，勇敢独立、热心帮伙伴的你，早就站上了属于自己的小山顶。',
+      '如果幼儿园有一张特别的奖状，专门颁给眼里有光、每天开开心心探索世界的宝贝，那这一张第一名，老师一定第一个写上你的名字。',
+      '你或许不是声音最大的小朋友，但你画画时的认真、午睡时的乖巧和分享时的甜甜笑脸，让你在老师心里永远是独一无二的第一名。',
+    ],
+    summitLines: [
+      '从平面看，班里似乎只有一个第一名；可把四十条不同的路从侧面看，原来山顶不止一个，每个人都能站上自己的顶峰。',
+      '成绩单上只有一条跑道，可人生足足有四十条路；换个侧面望过去，山顶从不止一个，每一座都在等着它真正的主人。',
+      '别被单一的一把尺子吓住，把视线拉远一点你会发现：山顶不止一个，你正稳稳走在通往自己顶峰的路上。',
+      '纸面上排得出名次高低，可人生是立体的风景——四十张不同的考卷，对应四十座山峰，你不必活成别人的第一名，只要站上自己的山顶。',
+      '这世上从来不是只有一条路才通向光亮，从侧面看去，山峰连绵、不止一处顶峰，把你的热爱和底气握紧，你也能站在高处吹风。',
+      '考卷有统一的标准答案，但成长没有；原来山顶不止一个，每一条认真走过的路都算数，你的光芒迟早会被世界看见。',
+      '四十个人有四十种发光的姿态，别只盯着脚下这一张卷子，抬头看看远方，属于你的那座山顶正在云端向你招手。',
+      '平面上看总有人在前、有人在后，可站到侧面才会懂：山顶不止一个，把擅长做到极致，每个人都是自己人生的第一名。',
+    ],
+    summitShort: [
+      '原来山顶不止一个，每个人都能站上自己的顶峰。',
+      '从侧面看，山顶不止一个，你正走向属于自己的顶峰。',
+      '四十条不同的路，通向四十座同样闪亮的山顶。',
+      '山顶不止一个，你不必成为别人，只要成为自己的第一名。',
+    ],
+    closingsT1: [
+      '想到下学期毕业，老师或许再没机会在评语栏里一字一句对你说这些话了，所以趁现在郑重留给你：最后这一个学期，别怕慢、别自我怀疑，带着你的第一名底气，痛快奔向夏天吧！',
+      '下学期过后就要奔赴各自的新阶段，这大概是老师最后一次在评语上对你慢慢絮叨了。愿最后这半年里，你既踏实冲刺，也永远记得自己本就闪闪发光！',
+      '趁着毕业前还能在评语里叮嘱你一次：未来的考题还有很多，分数只是其中很小的一道。最后一个学期稳住节奏，我们一起在盛夏漂亮收官！',
+      '毕业的倒计时已经悄悄响起，怕到夏天离别太匆忙来不及细说，先把这份肯定写进此刻的评语里：下学期轻装上阵，不留遗憾地奔赴下一程山海吧！',
+      '这是毕业前倒数第二张成绩单，也是老师最想留给你的话：下学期不管遇到多少测试和风浪，别忘了你心里本就住着一个第一名，老师永远为你鼓掌！',
+      '很快就要迎来毕业前的最后一个学期，老师没法一直陪你走下去，但愿这句话陪你很久：2027 放开手脚去闯，去站上只属于你的山顶！',
+    ],
+    closingsT1Short: [
+      '趁下学期毕业前把话留给你：最后半年别自我怀疑，带着底气奔向夏天吧！',
+      '下学期就要毕业了，愿最后这半年你稳住节奏，奔赴只属于你的山顶！',
+      '趁毕业前最后一次评语告诉你：最后一个学期大胆去闯，老师永远为你鼓掌！',
+      '下学期过后就要远行，愿这最后半年你不留遗憾，自信迎来盛夏毕业季！',
+    ],
+    closingsT2: [
+      '合上这本册子你就要毕业远行了，愿你走出这间教室后，依然记得自己曾是老师眼里的第一名，带着热爱与风骨，去站上更辽阔的山顶！',
+      '毕业快乐，亲爱的少年！前路漫长，不必用别人的尺子量自己，带着属于你的那份满分底气，痛快奔赴下一程星辰大海吧！',
+      '这一程的功课已经画上温柔句号，愿 2027 的盛夏见证你自信启航，在未来的千万条路里，稳稳走出自己的顶峰！',
+      '老师能送你的最后一程，就是记住你闪闪发光的模样。毕业快乐，愿你永远保有热忱，在自己热爱的世界里做一辈子的第一名！',
+    ],
+    closingsKinderT1: [
+      '马上就要迎来大班最后一个学期、戴上毕业小花奔向小学啦！老师趁现在偷偷告诉你：不管以后走到哪儿，你永远是幼儿园里最棒的小第一名！',
+      '下学期过后你就要背上新书包毕业啦，趁现在把这份大大的肯定装进成长册：最后这半年继续开心探索，自信迎接小学新生活吧！',
+    ],
+    closingsKinderT2: [
+      '大班毕业快乐，最可爱的小宝贝！带着你在幼儿园攒下的勇敢、善良和欢笑，去小学的新天地里继续做独一无二的小第一名吧！',
+      '三年的陪伴画上了甜甜的句号，愿小宝贝背上书包自信启航，在属于自己的成长小山顶上永远笑哈哈！',
+    ],
+  };
 
   function getStudentWish(student) {
     if (student && student.wish && student.wish.trim()) return student.wish.trim().slice(0, 4);
+    if (student && student.style === 'grad_first') {
+      const gw = GRAD_FIRST_CORPUS.wishes;
+      return gw[(student.seed ? Math.abs(student.seed) : 0) % gw.length];
+    }
     const arch = ARCHETYPES.find(a => a.id === (student && student.archetype));
     if (arch && arch.wish) return arch.wish;
     return FOUR_CHAR_WISHES[(student && student.seed ? Math.abs(student.seed) : 0) % FOUR_CHAR_WISHES.length];
@@ -2875,7 +3006,7 @@ window.PY2_CORPUS = (() => {
     CLOSINGS_KINDER_L_T1, CLOSINGS_KINDER_L_T2,
     EN_CORPUS, DETAIL_WRAPPERS, DETAIL_WRAPPERS_KINDER, FAMOUS_QUOTES,
     SENSITIVE_MAP, WATCH_WORDS, DEFAULT_PARENT_NOTE, DEMO_STUDENTS,
-    FOUR_CHAR_WISHES, getStudentWish,
+    FOUR_CHAR_WISHES, GRAD_FIRST_CORPUS, getStudentWish,
     stageAdjust, getTagGroups, getQuickDetails
   };
 })();
@@ -2884,7 +3015,7 @@ window.PY2_CORPUS = (() => {
 (() => {
   const C = window.PY2_CORPUS;
   const ALLOWED_STAGES = new Set(['nursery', 'kinder_s', 'kinder_m', 'kinder_l', 'p_low', 'p_high', 'middle', 'high']);
-  const ALLOWED_STYLES = new Set(['warm', 'sandwich', 'sheep2027', 'poetic', 'quote_style', 'compact']);
+  const ALLOWED_STYLES = new Set(['warm', 'sandwich', 'grad_first', 'sheep2027', 'poetic', 'quote_style', 'compact']);
   const STYLE_FALLBACK = { fairytale: 'warm', onechar: 'poetic', three_line: 'poetic', english: 'warm' };
 
   C.STAGES.splice(0, C.STAGES.length, ...C.STAGES.filter(s => ALLOWED_STAGES.has(s.id)));
@@ -3060,6 +3191,87 @@ window.PY2_ENGINE = (() => {
     const tags = Array.isArray(student.tags) ? student.tags.slice() : [];
     const posTags = tags.filter(t => !C.GROWTH_EDGE_TAGS.has(t));
     const edgeTags = tags.filter(t => C.GROWTH_EDGE_TAGS.has(t));
+
+    // Special style: 毕业班·40个第一名（“山顶不止一个”专属毕业班视角 + 精准控字防撞句！）
+    if (style === 'grad_first') {
+      const G = C.GRAD_FIRST_CORPUS;
+      const archId = student.archetype || 'leader';
+      const allTrackPools = Object.values(G.byArchetype);
+      const primaryPool = isEarlyChild ? G.kinderTracks : (G.byArchetype[archId] || G.byArchetype.leader);
+
+      // 1) Custom detail -> personalized "if the exam tested X, you're #1" OR archetype #1 track
+      let trackPart = '';
+      if (student.detail && student.detail.trim()) {
+        const d = student.detail.trim().replace(/[。！!；;，,]+$/g, '');
+        const wrapFn = pickFromPool(G.detailWrappers, usedCounts, seed + 13);
+        trackPart = wrapFn ? wrapFn(d) : `如果考卷考的是“${d}”，那你早就是我们班的第一名。`;
+      }
+      const archTrack = pickFromPool(primaryPool, usedCounts, seed + 23, new Set(), isEarlyChild ? [] : allTrackPools);
+
+      // 2) Summit perspective ("山顶不止一个")
+      const summitPool = targetLen <= 95 ? G.summitShort : G.summitLines;
+      const summitPart = pickFromPool(summitPool, usedCounts, seed + 41, new Set(), [G.summitLines]);
+
+      // 3) Optional extra positive detail / gentle growth nudge for longer budgets (>= 165 words)
+      const extras = [];
+      if (targetLen >= 165) {
+        const posT = tags.filter(t => !C.GROWTH_EDGE_TAGS.has(t) && C.TAG_SENTENCES[t]);
+        const wantEx = targetLen >= 260 ? 3 : 1;
+        for (let k = 0; k < Math.min(wantEx, posT.length); k++) {
+          extras.push(ensurePeriod(pickFromPool(C.TAG_SENTENCES[posT[k]], usedCounts, seed + 61 + k * 11)));
+        }
+        const edT = tags.filter(t => C.GROWTH_EDGE_TAGS.has(t));
+        if (edT.length && targetLen >= 180) {
+          const eKey = edT[seed % edT.length];
+          const ePool = (isEarlyChild && C.EDGE_REMEDIES_KINDER[eKey]) || C.EDGE_REMEDIES[eKey];
+          if (ePool) extras.push(ensurePeriod(pickFromPool(ePool, usedCounts, seed + 79)));
+        }
+      }
+
+      // 4) Graduation-eve heartfelt closing (term1: last chance before next semester's graduation; term2: graduation send-off)
+      let closePool;
+      if (isEarlyChild) {
+        closePool = termId === 'term2' ? G.closingsKinderT2 : G.closingsKinderT1;
+      } else if (termId === 'term2') {
+        closePool = G.closingsT2;
+      } else {
+        closePool = targetLen <= 95 ? G.closingsT1Short : G.closingsT1;
+      }
+      const closingPart = pickFromPool(closePool, usedCounts, seed + 97, new Set(), [G.closingsT1, G.closingsT2]);
+
+      // Assemble with exact word-count budget (never cut mid-sentence!)
+      const maxBudget = targetLen + 12;
+      let segs = [];
+      if (trackPart && targetLen >= 145) {
+        segs = [trackPart, archTrack, ...extras, summitPart, closingPart];
+      } else if (trackPart) {
+        segs = [trackPart, summitPart, closingPart];
+      } else {
+        segs = [archTrack, ...extras, summitPart, closingPart];
+      }
+      const joinLen = arr => arr.filter(Boolean).join('').length;
+      while (extras.length && joinLen(segs) > maxBudget) {
+        extras.pop();
+        segs = (trackPart && targetLen >= 145)
+          ? [trackPart, archTrack, ...extras, summitPart, closingPart]
+          : [trackPart || archTrack, ...extras, summitPart, closingPart];
+      }
+      if (joinLen(segs) > maxBudget) {
+        segs = [trackPart || archTrack, pickFromPool(G.summitShort, usedCounts, seed + 131), termId === 'term1' && !isEarlyChild ? pickFromPool(G.closingsT1Short, usedCounts, seed + 137) : closingPart];
+        if (joinLen(segs) > maxBudget && targetLen <= 90) {
+          segs = [trackPart || archTrack, termId === 'term1' && !isEarlyChild ? pickFromPool(G.closingsT1Short, usedCounts, seed + 137) : closingPart];
+        }
+      }
+      let out = segs.filter(Boolean).join('');
+      out = C.stageAdjust(out, stageId, student.gender || '通用').replace(/([。！？，：]){2,}/g, m => m[0]);
+      return {
+        text: out,
+        opening: segs[0] || '',
+        closing: segs[segs.length - 1] || '',
+        oneChar: student.oneChar || normalizeOneChar(student, usedCounts).ch,
+        len: out.length,
+      };
+    }
 
     const openMap = isEarlyChild ? C.OPENINGS_KINDER : C.OPENINGS;
     const closingMap = getClosingPools(termId, isEarlyChild, stageId);
@@ -4573,8 +4785,8 @@ window.PY2_IO = (() => {
             <div class="hp-art" style="${artStyle}"></div>
           </div>
           <div class="hp-foot">
-            <span>${opts.sigData ? `<img class="pc-sig-img" style="max-height:5.5mm;" src="${opts.sigData}" alt="签名">` : '把肯定与新年期许，写给每一个孩子'}</span>
-            <span>${esc(opts.teacher ? opts.teacher : '期待你进步的老师')}</span>
+            <span>${opts.sigData ? `<img class="pc-sig-img" style="max-height:5.5mm;" src="${opts.sigData}" alt="签名">` : esc(opts.term || '')}</span>
+            <span>${esc(opts.teacher || '')}</span>
           </div>
         </div>
       </div>`;
