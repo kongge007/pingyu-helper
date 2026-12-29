@@ -365,6 +365,31 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
   background: var(--indigo-soft); color: var(--indigo); white-space: nowrap;
 }
 .ed-chip.batch { background: var(--amber-soft); color: var(--amber); }
+.ed-detail-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+  border: 1px dashed rgba(194, 77, 58, 0.36); background: #FFF8F5; color: var(--brand);
+  cursor: pointer; max-width: 240px;
+  transition: background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.ed-detail-pill.has {
+  border-style: solid; border-color: rgba(168, 85, 10, 0.35);
+  background: var(--amber-soft); color: var(--amber);
+}
+.ed-detail-pill .dp-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+.ed-detail-pill .dp-x {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%; background: rgba(168, 85, 10, 0.14);
+  color: var(--amber); font-size: 11px; line-height: 1; flex-shrink: 0;
+}
+.ed-detail-pill .dp-x:hover { background: var(--brand); color: #FFF; }
+.detail-in-row { display: flex; gap: 6px; align-items: center; }
+.detail-in-row input { flex: 1; }
+.detail-highlight { animation: detailFlash 900ms var(--ease-out); }
+@keyframes detailFlash {
+  0% { box-shadow: 0 0 0 3px rgba(194, 77, 58, 0.38); background: #FFF5F0; }
+  100% { box-shadow: var(--elev-1); background: var(--surface); }
+}
 
 /* Concentric Word Count Strip (9px outer = 5px inner + 4px pad) */
 .wc-strip {
@@ -1134,6 +1159,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
         <div class="ed-title">
           <span id="edTitle">林知夏</span>
           <span class="ed-chip" id="edChip">小学高段</span>
+          <button type="button" class="ed-detail-pill" id="edDetailBadge"></button>
         </div>
         <div class="wc-strip">
           <span class="wc-label">字数</span>
@@ -1186,8 +1212,11 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
           </div>
         </div>
         <div class="field">
-          <label>真实小事（选填，点击下方“1秒微日常”快填，解决普通娃没素材写）</label>
-          <input type="text" id="edDetail">
+          <label style="color:var(--brand);font-weight:800;">✦ 真实小事（加上一件真实发生过的小事，评语瞬间告别自动生成感 · 也可点下方快选）</label>
+          <div class="detail-in-row">
+            <input type="text" id="edDetail">
+            <button type="button" class="btn btn-sm" id="edDetailClear" style="display:none;color:#B91C1C;border-color:#F5C7BE;">清空</button>
+          </div>
           <div class="quick-chips" id="edQuickChips"></div>
         </div>
       </div>
@@ -1311,6 +1340,11 @@ window.PY2_CORPUS = (() => {
       d => `老师一直记得你“${d}”的模样，那份发自内心的认真与温度，远比一张试卷上的数字更有力量。`,
       d => `回看这一学期，“${d}”的画面格外鲜活——它证明了你身上藏着许多分数测不出来的宝贵光芒。`,
       d => `你在“${d}”这件事上展现出的那份专注与热忱，正是未来走上更广阔舞台时最难得的底气。`,
+    ],
+    detailShort: [
+      d => `记得你${d}时的认真模样，特别动人。`,
+      d => `尤其你${d}的那份用心，老师一直记在心里。`,
+      d => `像${d}这样的真切瞬间，比分数更让人佩服。`,
     ],
     byArchetype: {
       quiet: [
@@ -2927,19 +2961,33 @@ window.PY2_CORPUS = (() => {
 
   const DEFAULT_PARENT_NOTE = '感谢家长一学期的信任与暖心陪伴，祝阖家 2027 新春安康、顺遂欢喜！';
 
-  // 17. 内置 12 人示例班（含五育劳育、双语英文示例、古诗词、童话风、三行小诗体！）
+  const LEGACY_DEMO_DETAILS = new Set([
+    '每次早读都提前五分钟领着大家把课文读顺',
+    '运动会帮班级搬水来回跑了五趟没喊一句累',
+    '悄悄帮值日生把黑板槽里最后一点粉笔灰擦干净',
+    '数学思考题别人还没理顺你就画出了清晰图解',
+    '连续三周坚持每天练一页字，进步惊艳了全班',
+    '总把教室图书角的书一本本按高矮摆整齐',
+    '拿着放大镜在操场边观察了整整一节大课间蚂蚁搬家',
+    '给同桌讲应用题头头是道，连小步骤都写得清清楚楚',
+    '元旦黑板报上的小羊插画让路过的老师都夸不停',
+    '被夸过一次口算全对后，第二天交作业早了半小时',
+    '上回和同学拌嘴后能主动走过去先道歉握手',
+  ]);
+
+  // 17. 内置 12 人示例班（默认不预填隐藏小事，避免切画像时误导；老师可随时点“+填件真实小事”或1秒微日常融入）
   const DEMO_STUDENTS = [
-    { name: '林知夏', gender: '女', archetype: 'leader',     grade: 'top',       style: 'warm',        tags: ['上课专注','认真负责','劳动参与','做事有序'], detail: '每次早读都提前五分钟领着大家把课文读顺', oneChar: '稳' },
-    { name: '陈屿川', gender: '男', archetype: 'motor',      grade: 'potential', style: 'sandwich',    tags: ['爱提问题','乐于助人','体育锻炼','需专注稳住心'], detail: '运动会帮班级搬水来回跑了五趟没喊一句累', oneChar: '跃' },
-    { name: '周念安', gender: '女', archetype: 'quiet',      grade: 'steady',    style: 'poetic',      tags: ['字迹工整','尊重他人','光盘用餐','需多举手'], detail: '悄悄帮值日生把黑板槽里最后一点粉笔灰擦干净', oneChar: '静' },
-    { name: '陆子珩', gender: '男', archetype: 'careless',   grade: 'steady',    style: 'quote_style', tags: ['善于思考','反应敏捷','主动订正','需细心防漏题'], detail: '数学思考题别人还没理顺你就画出了清晰图解', oneChar: '澈' },
-    { name: '苏晚柠', gender: '女', archetype: 'comeback',   grade: 'up',        style: 'sheep2027',   tags: ['成绩稳步升','学习更主动','遇难坚持','书写有进步'], detail: '连续三周坚持每天练一页字，进步惊艳了全班', oneChar: '韧' },
-    { name: '顾言蹊', gender: '男', archetype: 'helper',     grade: 'steady',    style: 'three_line',  tags: ['乐于助人','劳动参与','诚实守信','两操规范'], detail: '总把教室图书角的书一本本按高矮摆整齐', oneChar: '暖' },
-    { name: '许清禾', gender: '女', archetype: 'curious',    grade: 'top',       style: 'fairytale',   tags: ['爱提问题','想象丰富','科学探索','善于思考'], detail: '拿着放大镜在操场边观察了整整一节大课间蚂蚁搬家', oneChar: '锐' },
-    { name: '沈泊远', gender: '男', archetype: 'unbalanced', grade: 'steady',    style: 'sandwich',    tags: ['举一反三','数学逻辑','遇难坚持','需补弱项'], detail: '给同桌讲应用题头头是道，连小步骤都写得清清楚楚', oneChar: '光' },
-    { name: '江映月', gender: '女', archetype: 'talent',     grade: 'steady',    style: 'onechar',     tags: ['绘画艺术','两操规范','表达更自信','音乐表演'], detail: '元旦黑板报上的小羊插画让路过的老师都夸不停', oneChar: '朗' },
-    { name: '宋知微', gender: '男', archetype: 'procrast',   grade: 'potential', style: 'sandwich',    tags: ['接受建议','书写有进步','坐姿护眼','需提速收心'], detail: '被夸过一次口算全对后，第二天交作业早了半小时', oneChar: '序' },
-    { name: '唐牧野', gender: '男', archetype: 'temper',     grade: 'potential', style: 'warm',        tags: ['积极发言','诚实守信','情绪更平和','需学倾听'], detail: '上回和同学拌嘴后能主动走过去先道歉握手', oneChar: '谦' },
+    { name: '林知夏', gender: '女', archetype: 'leader',     grade: 'top',       style: 'warm',        tags: ['上课专注','认真负责','劳动参与','做事有序'], detail: '', oneChar: '稳' },
+    { name: '陈屿川', gender: '男', archetype: 'motor',      grade: 'potential', style: 'sandwich',    tags: ['爱提问题','乐于助人','体育锻炼','需专注稳住心'], detail: '', oneChar: '跃' },
+    { name: '周念安', gender: '女', archetype: 'quiet',      grade: 'steady',    style: 'poetic',      tags: ['字迹工整','尊重他人','光盘用餐','需多举手'], detail: '', oneChar: '静' },
+    { name: '陆子珩', gender: '男', archetype: 'careless',   grade: 'steady',    style: 'quote_style', tags: ['善于思考','反应敏捷','主动订正','需细心防漏题'], detail: '', oneChar: '澈' },
+    { name: '苏晚柠', gender: '女', archetype: 'comeback',   grade: 'up',        style: 'sheep2027',   tags: ['成绩稳步升','学习更主动','遇难坚持','书写有进步'], detail: '', oneChar: '韧' },
+    { name: '顾言蹊', gender: '男', archetype: 'helper',     grade: 'steady',    style: 'three_line',  tags: ['乐于助人','劳动参与','诚实守信','两操规范'], detail: '', oneChar: '暖' },
+    { name: '许清禾', gender: '女', archetype: 'curious',    grade: 'top',       style: 'fairytale',   tags: ['爱提问题','想象丰富','科学探索','善于思考'], detail: '', oneChar: '锐' },
+    { name: '沈泊远', gender: '男', archetype: 'unbalanced', grade: 'steady',    style: 'sandwich',    tags: ['举一反三','数学逻辑','遇难坚持','需补弱项'], detail: '', oneChar: '光' },
+    { name: '江映月', gender: '女', archetype: 'talent',     grade: 'steady',    style: 'onechar',     tags: ['绘画艺术','两操规范','表达更自信','音乐表演'], detail: '', oneChar: '朗' },
+    { name: '宋知微', gender: '男', archetype: 'procrast',   grade: 'potential', style: 'sandwich',    tags: ['接受建议','书写有进步','坐姿护眼','需提速收心'], detail: '', oneChar: '序' },
+    { name: '唐牧野', gender: '男', archetype: 'temper',     grade: 'potential', style: 'warm',        tags: ['积极发言','诚实守信','情绪更平和','需学倾听'], detail: '', oneChar: '谦' },
     { name: 'Mia Lin', gender: '女', archetype: 'newcomer',  grade: 'up',        style: 'english',     tags: ['适应新集体','英语朗读','愿意分享','表达更自信'], detail: '', oneChar: '晴' },
   ];
 
@@ -2999,7 +3047,7 @@ window.PY2_CORPUS = (() => {
     CLOSINGS_T1, CLOSINGS_T2, CLOSINGS_KINDER_T1, CLOSINGS_KINDER_T2,
     CLOSINGS_KINDER_L_T1, CLOSINGS_KINDER_L_T2,
     EN_CORPUS, DETAIL_WRAPPERS, DETAIL_WRAPPERS_KINDER, FAMOUS_QUOTES,
-    SENSITIVE_MAP, WATCH_WORDS, DEFAULT_PARENT_NOTE, DEMO_STUDENTS,
+    SENSITIVE_MAP, WATCH_WORDS, DEFAULT_PARENT_NOTE, DEMO_STUDENTS, LEGACY_DEMO_DETAILS,
     FOUR_CHAR_WISHES, GRAD_FIRST_CORPUS, getStudentWish,
     stageAdjust, getTagGroups, getQuickDetails
   };
@@ -3186,27 +3234,33 @@ window.PY2_ENGINE = (() => {
     const posTags = tags.filter(t => !C.GROWTH_EDGE_TAGS.has(t));
     const edgeTags = tags.filter(t => C.GROWTH_EDGE_TAGS.has(t));
 
-    // Special style: 毕业班·40个第一名（“山顶不止一个”专属毕业班视角 + 精准控字防撞句！）
+    // Special style: 毕业班·无限可能（“山顶不止一座”多元视角：画像永远优先 + 小事自然融入 + 精准控字！）
     if (style === 'grad_first') {
       const G = C.GRAD_FIRST_CORPUS;
       const archId = student.archetype || 'leader';
       const allTrackPools = Object.values(G.byArchetype);
       const primaryPool = isEarlyChild ? G.kinderTracks : (G.byArchetype[archId] || G.byArchetype.leader);
 
-      // 1) Custom detail -> personalized "if the exam tested X, you're #1" OR archetype #1 track
-      let trackPart = '';
+      // 1) Archetype lead sentence ALWAYS reflects chosen personality!
+      const archTrack = pickFromPool(primaryPool, usedCounts, seed + 23, new Set(), isEarlyChild ? [] : allTrackPools);
+      const archFirstSent = (archTrack.split('。')[0] || archTrack) + '。';
+
+      // 2) Optional real detail blends cleanly WITHOUT replacing the archetype!
+      let detailLong = '';
+      let detailCompact = '';
       if (student.detail && student.detail.trim()) {
         const d = student.detail.trim().replace(/[。！!；;，,]+$/g, '');
         const wrapFn = pickFromPool(G.detailWrappers, usedCounts, seed + 13);
-        trackPart = wrapFn ? wrapFn(d) : `如果考卷考的是“${d}”，那你早就是我们班的第一名。`;
+        const shortFn = pickFromPool(G.detailShort || G.detailWrappers, usedCounts, seed + 17);
+        detailLong = wrapFn ? wrapFn(d) : `老师一直记得你“${d}”的模样。`;
+        detailCompact = shortFn ? shortFn(d) : `记得你${d}时的认真模样。`;
       }
-      const archTrack = pickFromPool(primaryPool, usedCounts, seed + 23, new Set(), isEarlyChild ? [] : allTrackPools);
 
-      // 2) Summit perspective ("山顶不止一个")
-      const summitPool = targetLen <= 95 ? G.summitShort : G.summitLines;
-      const summitPart = pickFromPool(summitPool, usedCounts, seed + 41, new Set(), [G.summitLines]);
+      // 3) Summit perspective ("山顶不止一座")
+      const summitLong = pickFromPool(G.summitLines, usedCounts, seed + 41);
+      const summitShort = pickFromPool(G.summitShort, usedCounts, seed + 47);
 
-      // 3) Optional extra positive detail / gentle growth nudge for longer budgets (>= 165 words)
+      // 4) Extra positive tag & gentle growth nudge for longer budgets (>= 165 words)
       const extras = [];
       if (targetLen >= 165) {
         const posT = tags.filter(t => !C.GROWTH_EDGE_TAGS.has(t) && C.TAG_SENTENCES[t]);
@@ -3222,38 +3276,44 @@ window.PY2_ENGINE = (() => {
         }
       }
 
-      // 4) Graduation-eve heartfelt closing (term1: last chance before next semester's graduation; term2: graduation send-off)
-      let closePool;
+      // 5) Graduation-eve heartfelt closing
+      let closeLong, closeShort;
       if (isEarlyChild) {
-        closePool = termId === 'term2' ? G.closingsKinderT2 : G.closingsKinderT1;
+        closeLong = pickFromPool(termId === 'term2' ? G.closingsKinderT2 : G.closingsKinderT1, usedCounts, seed + 97);
+        closeShort = closeLong;
       } else if (termId === 'term2') {
-        closePool = G.closingsT2;
+        closeLong = pickFromPool(G.closingsT2, usedCounts, seed + 97);
+        closeShort = '毕业快乐！带着你的独特光芒，去站上更辽阔的山顶吧！';
       } else {
-        closePool = targetLen <= 95 ? G.closingsT1Short : G.closingsT1;
+        closeLong = pickFromPool(G.closingsT1, usedCounts, seed + 97);
+        closeShort = pickFromPool(G.closingsT1Short, usedCounts, seed + 101);
       }
-      const closingPart = pickFromPool(closePool, usedCounts, seed + 97, new Set(), [G.closingsT1, G.closingsT2]);
 
-      // Assemble with exact word-count budget (never cut mid-sentence!)
-      const maxBudget = targetLen + 12;
-      let segs = [];
-      if (trackPart && targetLen >= 145) {
-        segs = [trackPart, archTrack, ...extras, summitPart, closingPart];
-      } else if (trackPart) {
-        segs = [trackPart, summitPart, closingPart];
-      } else {
-        segs = [archTrack, ...extras, summitPart, closingPart];
-      }
+      // 6) Exact budget assembly (always keeps archetype; honors real detail; stays within targetLen ±10!)
+      const maxBudget = targetLen + 10;
       const joinLen = arr => arr.filter(Boolean).join('').length;
-      while (extras.length && joinLen(segs) > maxBudget) {
-        extras.pop();
-        segs = (trackPart && targetLen >= 145)
-          ? [trackPart, archTrack, ...extras, summitPart, closingPart]
-          : [trackPart || archTrack, ...extras, summitPart, closingPart];
-      }
-      if (joinLen(segs) > maxBudget) {
-        segs = [trackPart || archTrack, pickFromPool(G.summitShort, usedCounts, seed + 131), termId === 'term1' && !isEarlyChild ? pickFromPool(G.closingsT1Short, usedCounts, seed + 137) : closingPart];
-        if (joinLen(segs) > maxBudget && targetLen <= 90) {
-          segs = [trackPart || archTrack, termId === 'term1' && !isEarlyChild ? pickFromPool(G.closingsT1Short, usedCounts, seed + 137) : closingPart];
+      let segs;
+      if (targetLen <= 95) {
+        // 80-word crisp mode: concise archetype sentence + compact detail (if any) + short closing (or short summit)
+        segs = detailCompact
+          ? [archFirstSent, detailCompact, closeShort]
+          : [archFirstSent, summitShort, closeShort];
+        if (joinLen(segs) > maxBudget) {
+          segs = detailCompact
+            ? [archFirstSent, detailCompact, '趁下学期毕业前告诉你：大胆去闯，老师永远相信你的无限可能！']
+            : [archFirstSent, closeShort];
+        }
+      } else {
+        segs = [archTrack, detailLong, ...extras, summitLong, closeLong].filter(Boolean);
+        while (extras.length && joinLen(segs) > maxBudget) {
+          extras.pop();
+          segs = [archTrack, detailLong, ...extras, summitLong, closeLong].filter(Boolean);
+        }
+        if (joinLen(segs) > maxBudget) {
+          segs = [archTrack, detailCompact, summitShort, closeShort].filter(Boolean);
+        }
+        if (joinLen(segs) > maxBudget) {
+          segs = [archFirstSent, detailCompact, summitShort, closeShort].filter(Boolean);
         }
       }
       let out = segs.filter(Boolean).join('');
@@ -4625,6 +4685,12 @@ window.PY2_IO = (() => {
         if (parsed && Array.isArray(parsed.students)) {
           state = { ...state, ...parsed };
           if (state.stageId === 'kinder') state.stageId = 'kinder_l';
+          if (!parsed._v25CleanDemoDetail) {
+            state.students.forEach(s => {
+              if (s.detail && C.LEGACY_DEMO_DETAILS && C.LEGACY_DEMO_DETAILS.has(s.detail)) s.detail = '';
+            });
+            state._v25CleanDemoDetail = true;
+          }
           if (!parsed._v24HandbookSpec) {
             state.specId = 'ticket_9x5';
             state.customW = 90;
@@ -5034,6 +5100,9 @@ window.PY2_IO = (() => {
     chip.textContent = isBatch ? '批量模式' : `${getStageObj().name} · ${primary.status === 'done' ? '已定稿' : '编辑中'}`;
     chip.className = 'ed-chip' + (isBatch ? ' batch' : '');
 
+    // Prominent Real-Detail Indicator Pill right beside student name (click to jump/edit, click × to clear!)
+    syncDetailUi(primary, isBatch);
+
     // Word count presets (80/120/200/300/自定义)
     document.querySelectorAll('.wc-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.wc) === Number(state.targetLen)));
     document.getElementById('edWcCustom').value = state.targetLen;
@@ -5069,6 +5138,7 @@ window.PY2_IO = (() => {
           s.tags = a.tags.slice();
           s.grade = isEarly ? 'none' : a.grade;
           s.oneChar = a.ch;
+          if (s.detail && C.LEGACY_DEMO_DETAILS && C.LEGACY_DEMO_DETAILS.has(s.detail)) s.detail = '';
         });
         saveState(); renderEditor(); toast(`已为 ${targets.length} 人套用【${a.name}】（保留当前评语风格）`);
       });
@@ -5110,7 +5180,9 @@ window.PY2_IO = (() => {
     const det = document.getElementById('edDetail');
     det.disabled = isBatch;
     det.value = isBatch ? '' : (primary.detail || '');
-    det.placeholder = isBatch ? '批量模式下取消多选即可单人填写真实小事…' : '点下方“1秒微日常”快填，或手写一件真实小事（自动自然融句）';
+    det.placeholder = isBatch ? '批量模式下取消多选即可单人填写真实小事…' : '写一件学生真实发生过的小事，评语立刻像真人亲笔写（也可点下方快选）';
+    const detClr = document.getElementById('edDetailClear');
+    if (detClr) detClr.style.display = (!isBatch && primary.detail && primary.detail.trim()) ? 'inline-flex' : 'none';
 
     const qBox = document.getElementById('edQuickChips');
     const qList = C.getQuickDetails(state.stageId);
@@ -5743,8 +5815,52 @@ window.PY2_IO = (() => {
   document.getElementById('edGender').addEventListener('change', e => { getActiveTargets().forEach(s => { s.gender = e.target.value; }); saveState(); });
   document.getElementById('edGrade').addEventListener('change', e => { getActiveTargets().forEach(s => { s.grade = e.target.value; }); saveState(); });
   document.getElementById('edChar').addEventListener('change', e => { getActiveTargets().forEach(s => { s.oneChar = e.target.value; }); saveState(); renderDock(); });
+  function syncDetailUi(primary, isBatch) {
+    const dp = document.getElementById('edDetailBadge');
+    const detClr = document.getElementById('edDetailClear');
+    const curDet = (!isBatch && primary && primary.detail) ? primary.detail.trim() : '';
+    if (detClr) detClr.style.display = curDet ? 'inline-flex' : 'none';
+    if (!dp) return;
+    if (isBatch || !primary) { dp.style.display = 'none'; return; }
+    dp.style.display = 'inline-flex';
+    if (curDet) {
+      dp.className = 'ed-detail-pill has';
+      dp.title = `当前真实小事：${curDet}（点文字定位修改，点 × 一键清空）`;
+      dp.innerHTML = `<span class="dp-txt">✎ 小事：${esc(curDet)}</span><span class="dp-x" id="edDetailQuickClr" title="清空这条真实小事">×</span>`;
+      document.getElementById('edDetailQuickClr').addEventListener('click', e => {
+        e.stopPropagation();
+        primary.detail = '';
+        E.generateBatch(state.students, [primary.id], { stageId: state.stageId, termId: state.termId, targetLen: state.targetLen });
+        saveState(); renderAll(); toast('已清空该学生真实小事并重新生成');
+      });
+    } else {
+      dp.className = 'ed-detail-pill';
+      dp.title = '加上一件真实发生的小事，评语瞬间告别自动生成感';
+      dp.innerHTML = `<span class="dp-txt">+ 填件真实小事（防AI味）</span>`;
+    }
+  }
+
   document.getElementById('edDetail').addEventListener('input', e => {
-    const s = state.students.find(x => x.id === focusedId); if (s) { s.detail = e.target.value; saveState(); }
+    const s = state.students.find(x => x.id === focusedId);
+    if (s) { s.detail = e.target.value; saveState(); syncDetailUi(s, checkedIds.size > 1); }
+  });
+  document.getElementById('edDetailClear')?.addEventListener('click', () => {
+    const s = state.students.find(x => x.id === focusedId);
+    if (!s) return;
+    s.detail = '';
+    E.generateBatch(state.students, [s.id], { stageId: state.stageId, termId: state.termId, targetLen: state.targetLen });
+    saveState(); renderAll(); toast('已清空该学生真实小事并重新生成');
+  });
+  document.getElementById('edDetailBadge')?.addEventListener('click', () => {
+    const det = document.getElementById('edDetail');
+    const card = det?.closest('.ed-card');
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.remove('detail-highlight');
+      void card.offsetWidth;
+      card.classList.add('detail-highlight');
+    }
+    setTimeout(() => det?.focus(), 220);
   });
   document.getElementById('edGenSel').addEventListener('click', () => {
     const targets = getActiveTargets(); if (!targets.length) return;
